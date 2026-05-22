@@ -1,0 +1,2841 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anglais TFE A1-C2 Belgique</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18212f;
+      --muted: #667085;
+      --line: #d7dee8;
+      --paper: #fbfcf8;
+      --surface: #ffffff;
+      --soft: #eef6f2;
+      --blue: #2563eb;
+      --green: #168a5b;
+      --amber: #b45f06;
+      --red: #c2413a;
+      --shadow: 0 12px 34px rgba(24, 33, 47, .11);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 16px;
+      line-height: 1.6;
+      text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body.sound-off .sound-wave { display: none; }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 18px;
+      background: #f0f5f8;
+      border-right: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0;
+      line-height: 1.2;
+      max-width: 100%;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: .78rem;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    .progress-shell {
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .85rem;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #dfe8ed;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      transition: width .25s ease;
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sound-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .icon-btn, .primary, .ghost, .lesson-button, .choice, .tab {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .icon-btn, .primary, .ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .primary {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+
+    .ghost { background: transparent; }
+
+    .level-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 8px;
+      color: #344054;
+      font-weight: 800;
+      font-size: .86rem;
+      text-transform: uppercase;
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .lesson-button {
+      width: 100%;
+      text-align: left;
+      padding: 10px 11px;
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+
+    .lesson-button:hover {
+      transform: translateX(3px);
+      background: #fbfdff;
+    }
+
+    .lesson-button[aria-current="true"] {
+      border-color: var(--blue);
+      outline: 2px solid rgba(37, 99, 235, .12);
+    }
+
+    .status-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      color: white;
+      background: #98a2b3;
+      font-size: .72rem;
+      font-weight: 900;
+    }
+
+    .status-dot.done { background: var(--green); }
+    .lesson-name { font-weight: 760; font-size: .92rem; }
+    .lesson-mini { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+
+    main {
+      padding: 24px clamp(16px, 4vw, 46px) 70px;
+      min-width: 0;
+    }
+
+    .mobile-top {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251,252,248,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      margin: -24px -16px 16px;
+    }
+
+    .hero {
+      min-height: 250px;
+      display: grid;
+      align-items: end;
+      padding: clamp(22px, 4vw, 38px);
+      color: white;
+      background:
+        linear-gradient(110deg, rgba(16,24,40,.88), rgba(16,92,72,.62)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='520' viewBox='0 0 1200 520'%3E%3Crect fill='%234f6f7f' width='1200' height='520'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.18' stroke-width='3'%3E%3Cpath d='M60 402 C260 250 339 478 548 302 S854 154 1134 308'/%3E%3Cpath d='M70 178 C240 70 386 284 554 152 S890 54 1160 180'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.17' font-family='Arial' font-size='54' font-weight='700'%3E%3Ctext x='78' y='114'%3EA1%3C/text%3E%3Ctext x='506' y='238'%3EA2%3C/text%3E%3Ctext x='989' y='415'%3EB1%3C/text%3E%3C/g%3E%3Cg fill='%23f9fafb' fill-opacity='.25'%3E%3Crect x='100' y='285' width='190' height='18' rx='4'/%3E%3Crect x='100' y='318' width='260' height='18' rx='4'/%3E%3Crect x='720' y='108' width='280' height='18' rx='4'/%3E%3Crect x='720' y='142' width='210' height='18' rx='4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -8% -45% -8%;
+      height: 76%;
+      background:
+        radial-gradient(circle at 18% 42%, rgba(255,255,255,.28) 0 2px, transparent 3px),
+        radial-gradient(circle at 62% 32%, rgba(255,255,255,.2) 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 64%, rgba(255,255,255,.18) 0 2px, transparent 3px);
+      animation: sparkleDrift 8s linear infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .hero h2 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+      max-width: 820px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: rgba(255,255,255,.9);
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+      line-height: 1.55;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 18px;
+    }
+
+    .tab {
+      padding: 9px 11px;
+      font-weight: 780;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .tab.active {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+
+    .panel {
+      display: none;
+      animation: rise .18s ease-out;
+    }
+    .panel.active { display: block; }
+    @keyframes rise {
+      from { opacity: .6; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes sparkleDrift {
+      from { transform: translateY(20px); opacity: .35; }
+      50% { opacity: .9; }
+      to { transform: translateY(-80px); opacity: .25; }
+    }
+
+    .lesson-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .lesson-head h3 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.4vw, 2.05rem);
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+
+    .lesson-head p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 820px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 0 rgba(24,33,47,.03);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(24,33,47,.08);
+    }
+
+    .card h4 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .rule-list {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    .rule-list li { margin: 7px 0; }
+    .example {
+      border-left: 4px solid var(--green);
+      background: var(--soft);
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .example strong { color: #0f6140; }
+    .mistake {
+      border-left-color: var(--red);
+      background: #fff2f0;
+    }
+    .mistake strong { color: var(--red); }
+    .formula {
+      display: inline-block;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-weight: 800;
+      color: #2f3a8f;
+      margin: 2px;
+    }
+
+    .youglish-box {
+      display: grid;
+      gap: 12px;
+      background: #fffaf0;
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .youglish-box h4 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .youglish-search {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .youglish-search input {
+      min-height: 46px;
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      background: white;
+    }
+
+    .term-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .term-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 7px 10px;
+      border: 1px solid #fdba74;
+      border-radius: 999px;
+      background: white;
+      color: #8a3d0a;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .oral-task {
+      margin: 0;
+      color: #7c4a03;
+    }
+
+    .bridge-box {
+      display: grid;
+      gap: 12px;
+      background: #eef8ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .bridge-box h4 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .mini-list li {
+      margin: 6px 0;
+    }
+
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .flashcard {
+      min-height: 142px;
+      padding: 14px;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      display: grid;
+      align-content: center;
+      gap: 10px;
+      transition: transform .15s ease, border-color .15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flashcard:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .flashcard::after {
+      content: "tap";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: .7rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 1px 6px;
+      background: rgba(255,255,255,.78);
+    }
+    .flashcard .front { font-weight: 840; font-size: 1rem; }
+    .flashcard .back { color: var(--muted); display: none; line-height: 1.45; }
+    .flashcard.revealed {
+      animation: cardFlip .28s ease;
+      background: #f7fbff;
+      border-color: #9ec5fe;
+    }
+    .flashcard.revealed .back { display: block; }
+
+    @keyframes cardFlip {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(7deg) scale(.98); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+
+    .exercise {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+    }
+
+    .question p { margin: 0 0 10px; font-weight: 780; line-height: 1.35; }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .choice {
+      padding: 10px;
+      text-align: left;
+      min-height: 46px;
+      line-height: 1.35;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .choice:hover { transform: translateY(-1px); }
+    .choice.correct { border-color: var(--green); background: #ecfdf3; }
+    .choice.wrong { border-color: var(--red); background: #fff1f3; }
+    .choice.correct, .question.correct-pop { animation: successPop .34s ease; }
+    .choice.wrong { animation: shake .28s ease; }
+
+    @keyframes successPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .feedback {
+      display: none;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    .feedback.visible { display: block; }
+
+    .error-tip {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 4px solid var(--amber);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: #fff7ed;
+      color: #7c2d12;
+      font-size: .92rem;
+    }
+
+    .error-tip.visible {
+      display: block;
+      animation: rise .18s ease-out;
+    }
+
+    .write-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .write-row input {
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      background: white;
+    }
+
+    .memory-box {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .resource-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .resource-card {
+      display: grid;
+      gap: 8px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 24px rgba(24,33,47,.08);
+    }
+
+    .resource-card b {
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    .resource-card span {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.45;
+    }
+
+    .resource-card small {
+      line-height: 1.45;
+    }
+
+    .writing textarea {
+      width: 100%;
+      min-height: 160px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: white;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    label.check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 9px 10px;
+      line-height: 1.35;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      max-width: 320px;
+      background: var(--ink);
+      color: white;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transform: translateY(120%);
+      transition: transform .2s ease;
+    }
+    .toast.show { transform: translateY(0); }
+
+    .sound-wave {
+      display: inline-flex;
+      gap: 2px;
+      align-items: end;
+      height: 14px;
+    }
+
+    .sound-wave span {
+      width: 3px;
+      height: 5px;
+      border-radius: 999px;
+      background: currentColor;
+      animation: wave .9s ease-in-out infinite;
+    }
+
+    .sound-wave span:nth-child(2) { animation-delay: .12s; }
+    .sound-wave span:nth-child(3) { animation-delay: .24s; }
+
+    @keyframes wave {
+      0%, 100% { height: 5px; opacity: .65; }
+      50% { height: 13px; opacity: 1; }
+    }
+
+    .celebration {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 28;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -12px;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--blue);
+      animation: fall 900ms ease-in forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(280deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16,24,40,.38);
+      z-index: 39;
+    }
+
+    body.drawer-open .drawer-backdrop { display: block; }
+
+    @media (max-width: 920px) {
+      body { font-size: 15.5px; }
+      .app { display: block; }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(88vw, 340px);
+        z-index: 40;
+        transform: translateX(-102%);
+        transition: transform .2s ease;
+        box-shadow: var(--shadow);
+      }
+      body.drawer-open .sidebar { transform: translateX(0); }
+      main { padding: 24px 16px 80px; }
+      .mobile-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: .95rem;
+        line-height: 1.25;
+      }
+      .hero {
+        min-height: 205px;
+        padding: 22px;
+      }
+      .hero h2 {
+        font-size: clamp(1.85rem, 9vw, 2.45rem);
+      }
+      .hero p {
+        font-size: .98rem;
+      }
+      .tabs {
+        gap: 6px;
+      }
+      .tab {
+        flex: 1 1 auto;
+        min-width: calc(50% - 6px);
+        padding: 9px 8px;
+        font-size: .92rem;
+      }
+      .lesson-head h3 {
+        font-size: clamp(1.35rem, 6vw, 1.8rem);
+      }
+      .grid, .flash-grid, .memory-box, .bridge-grid, .resource-list { grid-template-columns: 1fr; }
+      .lesson-head { grid-template-columns: 1fr; }
+      .choices, .checklist { grid-template-columns: 1fr; }
+      .write-row, .youglish-search { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 430px) {
+      body { font-size: 15px; }
+      main { padding-left: 12px; padding-right: 12px; }
+      .mobile-top { margin-left: -12px; margin-right: -12px; }
+      .brand h1 { font-size: .95rem; }
+      .pill { font-size: .74rem; }
+      .hero {
+        min-height: 190px;
+        padding: 18px;
+      }
+      .hero h2 {
+        font-size: 1.75rem;
+        line-height: 1.08;
+      }
+      .hero p {
+        font-size: .94rem;
+        line-height: 1.45;
+      }
+      .tab {
+        min-width: 100%;
+      }
+      .card, .question, .youglish-box, .bridge-box {
+        padding: 13px;
+      }
+      .lesson-button {
+        grid-template-columns: 20px minmax(0, 1fr);
+      }
+      .lesson-button .pill {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media print {
+      .sidebar, .mobile-top, .tabs, .toast, .drawer-backdrop, button { display: none !important; }
+      .app, main { display: block; padding: 0; }
+      .panel { display: block; }
+      .hero, .card, .question { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation du cours">
+      <div class="brand">
+        <h1>Anglais TFE A1-C2 Belgique</h1>
+        <span class="pill">Grammaire + orthographe + verbes</span>
+      </div>
+      <div class="progress-shell">
+        <div class="progress-meta"><span>Progression</span><strong id="progressText">0%</strong></div>
+        <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+      </div>
+      <div class="tool-row">
+        <button class="icon-btn" id="reviewBtn" title="Réviser les points marqués">↻ Réviser</button>
+        <button class="icon-btn" id="resetBtn" title="Remettre la progression à zéro">⌫ Reset</button>
+      </div>
+      <div class="sound-row">
+        <button class="icon-btn" id="soundBtn" title="Activer ou désactiver les sons">
+          <span class="sound-wave" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="soundLabel">Sons activés</span>
+        </button>
+      </div>
+      <nav id="lessonNav"></nav>
+    </aside>
+
+    <main>
+      <div class="mobile-top">
+        <button class="icon-btn" id="menuBtn" title="Ouvrir le menu">☰ Menu</button>
+        <strong id="mobileTitle">Anglais TFE A1-C2 Belgique</strong>
+      </div>
+
+      <section class="hero" aria-labelledby="courseTitle">
+        <div>
+          <h2 id="courseTitle">Anglais TFE A1-C2 Belgique</h2>
+          <p>Un parcours progressif A1 à C2 pour lire, écouter, parler et écrire sur l’intervention sociale, la recherche académique et le contexte belge francophone.</p>
+        </div>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab active" data-panel="lesson" role="tab">Leçon</button>
+        <button class="tab" data-panel="flash" role="tab">Cartes mémoire</button>
+        <button class="tab" data-panel="practice" role="tab">Exercices</button>
+        <button class="tab" data-panel="writing" role="tab">Écriture</button>
+        <button class="tab" data-panel="dashboard" role="tab">Tableau</button>
+        <button class="tab" data-panel="verbs" role="tab">Verbes</button>
+        <button class="tab" data-panel="resources" role="tab">Ressources</button>
+      </div>
+
+      <section class="panel active" id="panel-lesson"></section>
+      <section class="panel" id="panel-flash"></section>
+      <section class="panel" id="panel-practice"></section>
+      <section class="panel" id="panel-writing"></section>
+      <section class="panel" id="panel-dashboard"></section>
+      <section class="panel" id="panel-verbs"></section>
+      <section class="panel" id="panel-resources"></section>
+    </main>
+  </div>
+  <div class="celebration" id="celebration" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <div style="padding:16px;background:#fff7ed;color:#7c2d12;border:1px solid #fed7aa">
+      Ce cours a besoin de JavaScript pour les exercices, la progression, les sons et les cartes mémoire. Activez JavaScript dans votre navigateur.
+    </div>
+  </noscript>
+
+  <script>
+    let lessons = [
+      {
+        id: "a1-be-pronouns",
+        level: "A1",
+        title: "To be, pronoms et phrases simples",
+        goal: "Construire les premières phrases affirmatives, négatives et interrogatives.",
+        rules: [
+          "I am, you are, he/she/it is, we/you/they are.",
+          "Négation: sujet + be + not. Exemple: She is not tired.",
+          "Question: be + sujet. Exemple: Are you ready?",
+          "Pronoms sujets: I, you, he, she, it, we, they. Pronoms objets: me, you, him, her, it, us, them."
+        ],
+        formulas: ["Subject + be + adjective", "Be + subject + ...?", "Subject + be + not"],
+        examples: [
+          ["I am Portuguese.", "Je suis portugais."],
+          ["They are at home.", "Ils sont à la maison."],
+          ["Is it easy?", "Est-ce facile ?"]
+        ],
+        mistakes: [
+          ["I am agree.", "I agree.", "Agree est un verbe, pas un adjectif avec be."],
+          ["She are happy.", "She is happy.", "She utilise is."]
+        ],
+        memory: "Avec be, pense à trois blocs: am pour I, is pour he/she/it, are pour tout le reste.",
+        flash: [
+          ["I ___ ready.", "am"],
+          ["Question de 'You are late.'", "Are you late?"],
+          ["Négation de 'He is here.'", "He is not here. / He isn't here."]
+        ],
+        quiz: [
+          { q: "Choisis la phrase correcte.", choices: ["She are kind.", "She is kind.", "She be kind.", "She am kind."], a: 1, why: "She prend is." },
+          { q: "Transforme en question: They are students.", choices: ["Do they are students?", "Are they students?", "They are students?", "Is they students?"], a: 1, why: "Avec be, on inverse simplement." },
+          { q: "Complète: I ___ not from London.", choices: ["is", "are", "am", "be"], a: 2, why: "I am not." }
+        ],
+        write: "Présente-toi en 5 phrases avec I am, I am not, et une question avec Are you...?"
+      },
+      {
+        id: "a1-articles-plurals",
+        level: "A1",
+        title: "Articles, pluriels et orthographe de base",
+        goal: "Utiliser a/an/the et former les pluriels réguliers et fréquents.",
+        rules: [
+          "A devant un son consonne: a book. An devant un son voyelle: an apple, an hour.",
+          "The désigne quelque chose de connu ou unique: the door, the sun.",
+          "Pluriel régulier: +s. Après s, sh, ch, x, z: +es.",
+          "Consonne + y devient ies: city -> cities. Voyelle + y garde s: boy -> boys.",
+          "F devient souvent ves: wife -> wives, leaf -> leaves."
+        ],
+        formulas: ["a/an + singular noun", "the + known noun", "noun + s/es/ies"],
+        examples: [
+          ["an old car", "une vieille voiture"],
+          ["two boxes", "deux boîtes"],
+          ["the children", "les enfants"]
+        ],
+        mistakes: [
+          ["an university", "a university", "University commence par le son /ju/."],
+          ["three childs", "three children", "Child a un pluriel irrégulier."]
+        ],
+        memory: "A/an dépend du son, pas seulement de la lettre. Dis le mot à voix basse avant de choisir.",
+        flash: [
+          ["___ umbrella", "an umbrella"],
+          ["Plural of baby", "babies"],
+          ["Plural of box", "boxes"]
+        ],
+        quiz: [
+          { q: "Choisis le bon article: ___ hour", choices: ["a", "an", "the an", "no article"], a: 1, why: "Hour commence par un son voyelle." },
+          { q: "Quel pluriel est correct ?", choices: ["citys", "cityes", "cities", "citi"], a: 2, why: "Consonne + y devient ies." },
+          { q: "Complète: I have ___ dog.", choices: ["a", "an", "the an", "some"], a: 0, why: "Dog commence par un son consonne." }
+        ],
+        write: "Décris ta chambre en 6 phrases avec a/an/the et au moins 3 pluriels."
+      },
+      {
+        id: "a1-present-simple",
+        level: "A1",
+        title: "Present simple",
+        goal: "Parler des habitudes, goûts et faits généraux.",
+        rules: [
+          "Affirmatif: sujet + verbe. À he/she/it, ajoute s ou es.",
+          "Négatif: do not/don't + verbe; he/she/it: does not/doesn't + verbe sans s.",
+          "Question: Do/Does + sujet + verbe ?",
+          "Adverbes de fréquence: always, usually, often, sometimes, never avant le verbe principal."
+        ],
+        formulas: ["I work", "She works", "Do you work?", "He doesn't work"],
+        examples: [
+          ["I drink coffee every morning.", "Je bois du café tous les matins."],
+          ["She studies English.", "Elle étudie l'anglais."],
+          ["Do they live here?", "Est-ce qu'ils vivent ici ?"]
+        ],
+        mistakes: [
+          ["She doesn't likes tea.", "She doesn't like tea.", "Après does/doesn't, le verbe revient à la base."],
+          ["He go to work.", "He goes to work.", "He/she/it prend s/es."]
+        ],
+        memory: "Le s de la 3e personne disparaît dès que does arrive.",
+        flash: [
+          ["He ___ football.", "plays"],
+          ["Question: you like coffee", "Do you like coffee?"],
+          ["Negative: she works", "She doesn't work."]
+        ],
+        quiz: [
+          { q: "Complète: My brother ___ in Paris.", choices: ["live", "lives", "living", "does live"], a: 1, why: "My brother = he, donc lives." },
+          { q: "Négation correcte.", choices: ["She don't like it.", "She doesn't likes it.", "She doesn't like it.", "She not like it."], a: 2, why: "Doesn't + verbe base." },
+          { q: "Question correcte.", choices: ["Does he speak English?", "Do he speaks English?", "Speaks he English?", "Does he speaks English?"], a: 0, why: "Does + sujet + verbe base." }
+        ],
+        write: "Écris ta routine quotidienne avec 8 phrases au present simple."
+      },
+      {
+        id: "a1-present-continuous",
+        level: "A1",
+        title: "Present continuous et -ing",
+        goal: "Décrire ce qui se passe maintenant ou autour de maintenant.",
+        rules: [
+          "Forme: sujet + be + verbe-ing.",
+          "Maintenant: I am studying now.",
+          "Situation temporaire: She is living with her sister this month.",
+          "Orthographe: make -> making, sit -> sitting, lie -> lying."
+        ],
+        formulas: ["am/is/are + verb-ing", "am/is/are not + verb-ing"],
+        examples: [
+          ["I am reading.", "Je suis en train de lire."],
+          ["They are not listening.", "Ils n'écoutent pas."],
+          ["Are you coming?", "Tu viens ?"]
+        ],
+        mistakes: [
+          ["I studying.", "I am studying.", "Il faut be avant -ing."],
+          ["She is makeing dinner.", "She is making dinner.", "On enlève le e final muet."]
+        ],
+        memory: "Continuous = deux pièces obligatoires: be + -ing.",
+        flash: [
+          ["run ->", "running"],
+          ["make ->", "making"],
+          ["They ___ working.", "are"]
+        ],
+        quiz: [
+          { q: "Complète: We ___ watching a film.", choices: ["is", "are", "do", "be"], a: 1, why: "We prend are." },
+          { q: "Orthographe correcte.", choices: ["makeing", "making", "makking", "macking"], a: 1, why: "E final muet disparaît." },
+          { q: "Choisis la bonne phrase.", choices: ["He is sleeping.", "He sleeping.", "He sleeps now.", "He are sleeping."], a: 0, why: "Be + -ing." }
+        ],
+        write: "Regarde autour de toi et écris 6 choses qui se passent maintenant."
+      },
+      {
+        id: "a1-questions",
+        level: "A1",
+        title: "Questions et mots interrogatifs",
+        goal: "Poser des questions utiles au quotidien.",
+        rules: [
+          "Wh- words: who, what, where, when, why, how, how much, how many.",
+          "Avec be: Where are you? What is it?",
+          "Avec autres verbes: Wh + do/does + sujet + verbe ?",
+          "How much pour quantité non comptable ou prix; how many pour nombres comptables."
+        ],
+        formulas: ["Wh + be + subject?", "Wh + do/does + subject + verb?"],
+        examples: [
+          ["Where do you live?", "Où habites-tu ?"],
+          ["How much is it?", "Combien ça coûte ?"],
+          ["Why does she study English?", "Pourquoi étudie-t-elle l'anglais ?"]
+        ],
+        mistakes: [
+          ["Where you live?", "Where do you live?", "Avec un verbe ordinaire, il faut do/does."],
+          ["How many money?", "How much money?", "Money est non comptable."]
+        ],
+        memory: "Question anglaise = un opérateur au début: be, do, does, did, can, will.",
+        flash: [
+          ["Où ?", "Where?"],
+          ["Combien de pommes ?", "How many apples?"],
+          ["Combien d'argent ?", "How much money?"]
+        ],
+        quiz: [
+          { q: "Question correcte.", choices: ["Where you work?", "Where do you work?", "Where are work?", "Where does you work?"], a: 1, why: "Where + do + you + verbe." },
+          { q: "Prix: ___ is this bag?", choices: ["How many", "How much", "What many", "Who"], a: 1, why: "Pour un prix, how much." },
+          { q: "Personne: ___ is your teacher?", choices: ["Where", "Who", "When", "How much"], a: 1, why: "Who demande une personne." }
+        ],
+        write: "Écris 10 questions à poser à une nouvelle personne."
+      },
+      {
+        id: "a1-prepositions",
+        level: "A1",
+        title: "Prépositions de lieu et de temps",
+        goal: "Situer quelque chose et parler des moments.",
+        rules: [
+          "Lieu: in pour dans, on pour sur, under pour sous, next to pour à côté, between pour entre.",
+          "Temps: at pour heure, on pour jour/date, in pour mois/année/saison.",
+          "At night, at the weekend en anglais britannique; on the weekend en anglais américain.",
+          "In the morning/afternoon/evening, mais at night."
+        ],
+        formulas: ["at + time", "on + day/date", "in + month/year/season"],
+        examples: [
+          ["The keys are on the table.", "Les clés sont sur la table."],
+          ["I work at 9 o'clock.", "Je travaille à 9 heures."],
+          ["Her birthday is in June.", "Son anniversaire est en juin."]
+        ],
+        mistakes: [
+          ["in Monday", "on Monday", "Jour = on."],
+          ["on 2026", "in 2026", "Année = in."]
+        ],
+        memory: "Temps: at = point précis, on = jour, in = période plus large.",
+        flash: [
+          ["___ Monday", "on Monday"],
+          ["___ 8:30", "at 8:30"],
+          ["___ winter", "in winter"]
+        ],
+        quiz: [
+          { q: "Complète: I wake up ___ 7.", choices: ["in", "on", "at", "under"], a: 2, why: "Heure précise = at." },
+          { q: "Complète: The phone is ___ my bag.", choices: ["in", "on", "at", "between"], a: 0, why: "Dans un sac = in." },
+          { q: "Complète: We meet ___ Friday.", choices: ["at", "in", "on", "next"], a: 2, why: "Jour = on." }
+        ],
+        write: "Décris ton planning de semaine avec at, on et in."
+      },
+      {
+        id: "a2-past-simple",
+        level: "A2",
+        title: "Past simple",
+        goal: "Raconter des actions terminées au passé.",
+        rules: [
+          "Régulier: verbe + ed. Work -> worked.",
+          "Irréguliers: go -> went, have -> had, see -> saw, make -> made.",
+          "Négatif: did not/didn't + verbe base.",
+          "Question: Did + sujet + verbe base ?",
+          "Marqueurs: yesterday, last week, two days ago, in 2020."
+        ],
+        formulas: ["Subject + verb-ed / irregular", "Did + subject + verb?", "Subject + didn't + verb"],
+        examples: [
+          ["I visited my friend yesterday.", "J'ai rendu visite à mon ami hier."],
+          ["She went to London.", "Elle est allée à Londres."],
+          ["Did you watch the match?", "As-tu regardé le match ?"]
+        ],
+        mistakes: [
+          ["Did you went?", "Did you go?", "Avec did, le verbe reste à la base."],
+          ["I stoped", "I stopped", "Consonne-voyelle-consonne: on double souvent la consonne finale."]
+        ],
+        memory: "Did porte déjà le passé: le verbe n'a plus besoin de changer.",
+        flash: [
+          ["go -> past", "went"],
+          ["see -> past", "saw"],
+          ["Negative: I played", "I didn't play."]
+        ],
+        quiz: [
+          { q: "Complète: We ___ a museum last Sunday.", choices: ["visit", "visited", "visits", "did visited"], a: 1, why: "Action passée terminée = visited." },
+          { q: "Question correcte.", choices: ["Did she went?", "Did she go?", "Does she went?", "Went she?"], a: 1, why: "Did + sujet + verbe base." },
+          { q: "Past de have.", choices: ["haved", "has", "had", "having"], a: 2, why: "Have est irrégulier: had." }
+        ],
+        write: "Raconte hier en 8 phrases au past simple."
+      },
+      {
+        id: "a2-countable",
+        level: "A2",
+        title: "Noms comptables, non comptables et quantités",
+        goal: "Choisir some, any, much, many, a lot of, few, little.",
+        rules: [
+          "Comptable: a chair, two chairs. Non comptable: water, advice, information.",
+          "Some en affirmation/offre; any en question et négation.",
+          "Many avec comptables pluriels; much avec non comptables.",
+          "A few = quelques comptables; a little = un peu de non comptable."
+        ],
+        formulas: ["many + plural countable", "much + uncountable", "some/any + plural or uncountable"],
+        examples: [
+          ["I need some information.", "J'ai besoin d'informations."],
+          ["There aren't many chairs.", "Il n'y a pas beaucoup de chaises."],
+          ["She drinks a little coffee.", "Elle boit un peu de café."]
+        ],
+        mistakes: [
+          ["an advice", "some advice / a piece of advice", "Advice est non comptable."],
+          ["many water", "much water / a lot of water", "Water est non comptable."]
+        ],
+        memory: "Much mesure une masse; many compte des unités.",
+        flash: [
+          ["___ information", "some information"],
+          ["___ friends", "many friends"],
+          ["___ sugar", "much sugar / a little sugar"]
+        ],
+        quiz: [
+          { q: "Complète: I don't have ___ time.", choices: ["many", "much", "few", "a"], a: 1, why: "Time est souvent non comptable." },
+          { q: "Complète: There are ___ people here.", choices: ["much", "many", "a little", "an"], a: 1, why: "People se compte." },
+          { q: "Phrase correcte.", choices: ["I need an information.", "I need some information.", "I need many information.", "I need informations."], a: 1, why: "Information est non comptable en anglais." }
+        ],
+        write: "Fais une liste de courses en utilisant some, any, much et many."
+      },
+      {
+        id: "a2-comparatives",
+        level: "A2",
+        title: "Comparatifs et superlatifs",
+        goal: "Comparer personnes, lieux, objets et expériences.",
+        rules: [
+          "Adjectif court: -er / the -est. small -> smaller -> the smallest.",
+          "Adjectif long: more / the most. interesting -> more interesting -> the most interesting.",
+          "Irréguliers: good -> better -> the best; bad -> worse -> the worst.",
+          "Égalité: as + adjectif + as. Not as ... as pour l'infériorité."
+        ],
+        formulas: ["adjective-er + than", "more + adjective + than", "the most + adjective"],
+        examples: [
+          ["This phone is cheaper than that one.", "Ce téléphone est moins cher que celui-là."],
+          ["English is more useful for travel.", "L'anglais est plus utile pour voyager."],
+          ["It's the best option.", "C'est la meilleure option."]
+        ],
+        mistakes: [
+          ["more cheaper", "cheaper", "On ne combine pas more et -er."],
+          ["the most easy", "the easiest", "Easy est court et y devient iest."]
+        ],
+        memory: "Court = terminaison. Long = more/most. Ne mets pas les deux.",
+        flash: [
+          ["good -> comparative", "better"],
+          ["easy -> superlative", "the easiest"],
+          ["beautiful -> comparative", "more beautiful"]
+        ],
+        quiz: [
+          { q: "Complète: My car is ___ than yours.", choices: ["fast", "faster", "more fast", "the fastest"], a: 1, why: "Fast est court: faster." },
+          { q: "Superlatif de bad.", choices: ["the baddest", "the worse", "the worst", "the most bad"], a: 2, why: "Bad -> worse -> worst." },
+          { q: "Phrase correcte.", choices: ["more interesting", "interestinger", "more interestinger", "the more interestingest"], a: 0, why: "Adjectif long: more." }
+        ],
+        write: "Compare deux villes, deux films ou deux téléphones en 8 phrases."
+      },
+      {
+        id: "a2-modals",
+        level: "A2",
+        title: "Modaux: can, must, should, have to",
+        goal: "Exprimer capacité, conseil, obligation et interdiction.",
+        rules: [
+          "Can = capacité ou permission. I can swim.",
+          "Must = obligation forte ou règle personnelle. You must stop.",
+          "Have to = obligation externe. I have to work.",
+          "Should = conseil. You should rest.",
+          "Après un modal, le verbe reste à la base: can go, must study."
+        ],
+        formulas: ["modal + base verb", "don't/doesn't have to + verb", "mustn't + verb"],
+        examples: [
+          ["You should drink water.", "Tu devrais boire de l'eau."],
+          ["I have to leave now.", "Je dois partir maintenant."],
+          ["You mustn't smoke here.", "Tu ne dois pas fumer ici."]
+        ],
+        mistakes: [
+          ["She cans swim.", "She can swim.", "Les modaux ne prennent pas s."],
+          ["You must to go.", "You must go.", "Pas de to après must/can/should."]
+        ],
+        memory: "Modal = verbe nu après lui. Pas de s, pas de to.",
+        flash: [
+          ["Conseil: you / rest", "You should rest."],
+          ["Capacité: she / drive", "She can drive."],
+          ["Interdiction: smoke here", "You mustn't smoke here."]
+        ],
+        quiz: [
+          { q: "Phrase correcte.", choices: ["She can speaks.", "She can speak.", "She cans speak.", "She can to speak."], a: 1, why: "Can + verbe base." },
+          { q: "Conseil le plus naturel.", choices: ["You should sleep.", "You mustn't sleep.", "You have sleep.", "You can to sleep."], a: 0, why: "Should sert au conseil." },
+          { q: "Interdiction.", choices: ["You don't have to park here.", "You mustn't park here.", "You should park here.", "You can park here."], a: 1, why: "Mustn't = interdiction." }
+        ],
+        write: "Écris 8 règles/conseils pour apprendre l'anglais."
+      },
+      {
+        id: "a2-future",
+        level: "A2",
+        title: "Futur: going to, will et present continuous",
+        goal: "Parler de projets, décisions et prédictions.",
+        rules: [
+          "Going to = intention ou prédiction avec indice: I'm going to study tonight.",
+          "Will = décision spontanée, promesse, prédiction générale.",
+          "Present continuous = arrangement prévu: I'm meeting Ana at 6.",
+          "Après will: verbe base. Will not = won't."
+        ],
+        formulas: ["be going to + verb", "will + verb", "be + verb-ing + future time"],
+        examples: [
+          ["I'm going to cook tonight.", "Je vais cuisiner ce soir."],
+          ["I'll help you.", "Je vais t'aider."],
+          ["We're flying tomorrow.", "Nous prenons l'avion demain."]
+        ],
+        mistakes: [
+          ["I will to go", "I will go", "Will + verbe base."],
+          ["I going to study", "I am going to study", "Il faut be avant going to."]
+        ],
+        memory: "Projet déjà pensé = going to. Décision maintenant = will. Rendez-vous organisé = continuous.",
+        flash: [
+          ["will not contraction", "won't"],
+          ["I ___ going to learn.", "am"],
+          ["Arrangement: meet tomorrow", "I'm meeting him tomorrow."]
+        ],
+        quiz: [
+          { q: "Complète: She ___ going to call you.", choices: ["is", "are", "will", "does"], a: 0, why: "She is going to." },
+          { q: "Phrase correcte.", choices: ["I will to help.", "I will helping.", "I will help.", "I will helps."], a: 2, why: "Will + base verb." },
+          { q: "Promesse naturelle.", choices: ["I am helping you yesterday.", "I'll help you.", "I helped you tomorrow.", "I help you now."], a: 1, why: "Will sert souvent à promettre." }
+        ],
+        write: "Écris tes projets du mois avec going to, will et present continuous."
+      },
+      {
+        id: "a2-spelling",
+        level: "A2",
+        title: "Orthographe: -ed, -ing, y, consonnes doubles",
+        goal: "Écrire correctement les terminaisons fréquentes.",
+        rules: [
+          "E final muet: make -> making, live -> lived.",
+          "Consonne-voyelle-consonne accentué: stop -> stopped, run -> running.",
+          "Y après consonne: study -> studied, try -> tries. Y après voyelle: play -> played.",
+          "Verbes en ie: die -> dying, lie -> lying.",
+          "Prononciation de -ed: /t/ after voiceless, /d/ after voiced, /id/ after t/d."
+        ],
+        formulas: ["drop e before -ing", "consonant + y -> ies/ied", "CVC -> double consonant"],
+        examples: [
+          ["She studied yesterday.", "Elle a étudié hier."],
+          ["He is running.", "Il court."],
+          ["They planned the trip.", "Ils ont planifié le voyage."]
+        ],
+        mistakes: [
+          ["studing", "studying", "Study garde y avec -ing."],
+          ["planed", "planned", "Plan double n au passé."],
+          ["tryed", "tried", "Consonne + y devient ied."]
+        ],
+        memory: "Avant -ing, le y reste. Avant -ed ou -es, consonne + y devient i.",
+        flash: [
+          ["study + ed", "studied"],
+          ["stop + ing", "stopping"],
+          ["lie + ing", "lying"]
+        ],
+        quiz: [
+          { q: "Orthographe correcte.", choices: ["makeing", "making", "maked", "makking"], a: 1, why: "E final muet tombe avant -ing." },
+          { q: "Past de try.", choices: ["tryed", "tried", "tryied", "triesed"], a: 1, why: "Consonne + y -> ied." },
+          { q: "Gerund de run.", choices: ["runing", "running", "runned", "runying"], a: 1, why: "CVC accentué: double n." }
+        ],
+        write: "Écris 12 verbes avec -ed ou -ing et vérifie les règles d'orthographe."
+      },
+      {
+        id: "b1-present-perfect",
+        level: "B1",
+        title: "Present perfect",
+        goal: "Relier une expérience passée au présent.",
+        rules: [
+          "Forme: have/has + participe passé.",
+          "Expérience sans date précise: I have visited Rome.",
+          "Résultat présent: She has lost her keys.",
+          "Already, yet, just, ever, never sont très fréquents.",
+          "Avec une date passée précise, utilise past simple."
+        ],
+        formulas: ["have/has + past participle", "Have you ever...?", "I haven't ... yet"],
+        examples: [
+          ["I've finished my homework.", "J'ai terminé mes devoirs."],
+          ["Have you ever tried sushi?", "As-tu déjà essayé les sushis ?"],
+          ["She hasn't arrived yet.", "Elle n'est pas encore arrivée."]
+        ],
+        mistakes: [
+          ["I have seen him yesterday.", "I saw him yesterday.", "Yesterday exige past simple."],
+          ["She have gone.", "She has gone.", "She prend has."]
+        ],
+        memory: "Present perfect parle du passé, mais son intérêt est maintenant.",
+        flash: [
+          ["go -> past participle", "gone"],
+          ["see -> past participle", "seen"],
+          ["not yet phrase", "I haven't finished yet."]
+        ],
+        quiz: [
+          { q: "Complète: She ___ already left.", choices: ["have", "has", "did", "was"], a: 1, why: "She has + participe passé." },
+          { q: "Avec yesterday, choisis:", choices: ["I have met him yesterday.", "I met him yesterday.", "I have meet him yesterday.", "I has met him yesterday."], a: 1, why: "Date passée précise = past simple." },
+          { q: "Question d'expérience.", choices: ["Did you ever been?", "Have you ever been?", "Are you ever been?", "Do you ever been?"], a: 1, why: "Have + sujet + ever + participe passé." }
+        ],
+        write: "Écris 8 expériences de vie avec ever, never, already et yet."
+      },
+      {
+        id: "b1-perfect-continuous",
+        level: "B1",
+        title: "Present perfect continuous",
+        goal: "Dire depuis combien de temps une action continue.",
+        rules: [
+          "Forme: have/has been + verbe-ing.",
+          "Met l'accent sur la durée ou l'activité: I have been learning English for six months.",
+          "For + durée; since + point de départ.",
+          "Différence: I've read the book = résultat; I've been reading = activité/durée."
+        ],
+        formulas: ["have/has been + verb-ing", "for + duration", "since + starting point"],
+        examples: [
+          ["I've been working all morning.", "Je travaille depuis toute la matinée."],
+          ["She has been studying since 8.", "Elle étudie depuis 8 heures."],
+          ["They've been living here for two years.", "Ils vivent ici depuis deux ans."]
+        ],
+        mistakes: [
+          ["since two years", "for two years", "Durée = for."],
+          ["I am here since Monday.", "I have been here since Monday.", "Avec since jusqu'à maintenant, present perfect."]
+        ],
+        memory: "Since répond à 'depuis quand ?'; for répond à 'pendant combien de temps ?'.",
+        flash: [
+          ["___ 2020", "since 2020"],
+          ["___ three hours", "for three hours"],
+          ["He ___ been studying.", "has"]
+        ],
+        quiz: [
+          { q: "Complète: I have been waiting ___ 20 minutes.", choices: ["since", "for", "during", "at"], a: 1, why: "20 minutes est une durée." },
+          { q: "Complète: She has been working here ___ May.", choices: ["for", "since", "during", "on"], a: 1, why: "May est un point de départ." },
+          { q: "Forme correcte.", choices: ["I have working.", "I have been working.", "I am been working.", "I been working."], a: 1, why: "Have been + -ing." }
+        ],
+        write: "Écris 6 phrases sur ce que tu fais depuis quelque temps avec for et since."
+      },
+      {
+        id: "b1-conditionals",
+        level: "B1",
+        title: "Conditionnels 0, 1 et 2",
+        goal: "Exprimer règles générales, possibilités réelles et situations imaginaires.",
+        rules: [
+          "Zero conditional: if + present, present. Vérité générale.",
+          "First conditional: if + present, will + verbe. Possibilité réelle future.",
+          "Second conditional: if + past simple, would + verbe. Situation imaginaire ou peu probable.",
+          "Dans la clause if, on n'utilise pas will pour le first conditional."
+        ],
+        formulas: ["If + present, present", "If + present, will + verb", "If + past, would + verb"],
+        examples: [
+          ["If you heat water, it boils.", "Si tu chauffes l'eau, elle bout."],
+          ["If it rains, we'll stay home.", "S'il pleut, nous resterons à la maison."],
+          ["If I had more time, I would travel.", "Si j'avais plus de temps, je voyagerais."]
+        ],
+        mistakes: [
+          ["If it will rain, I will stay.", "If it rains, I will stay.", "Pas de will après if dans le first conditional."],
+          ["If I would have money", "If I had money", "Second conditional: if + past."]
+        ],
+        memory: "Après if: présent pour réel futur, passé pour imaginaire.",
+        flash: [
+          ["If it rains, I ___ stay.", "will"],
+          ["If I had time, I ___ study.", "would"],
+          ["If water reaches 100C, it ___", "boils"]
+        ],
+        quiz: [
+          { q: "First conditional correct.", choices: ["If I will see her, I tell her.", "If I see her, I will tell her.", "If I saw her, I will tell her.", "If I see her, I told her."], a: 1, why: "If + present, will + base." },
+          { q: "Second conditional.", choices: ["If I had a car, I would drive.", "If I have a car, I would drive.", "If I would have a car, I drive.", "If I had a car, I will drove."], a: 0, why: "If + past, would + base." },
+          { q: "Zero conditional.", choices: ["If you freeze water, it becomes ice.", "If you froze water, it will become ice.", "If water will freeze, it becomes ice.", "If water freezed, it became ice."], a: 0, why: "Vérité générale: présent + présent." }
+        ],
+        write: "Écris 3 règles générales, 3 possibilités futures et 3 rêves imaginaires."
+      },
+      {
+        id: "b1-passive",
+        level: "B1",
+        title: "Voix passive",
+        goal: "Mettre l'accent sur l'action ou le résultat plutôt que sur l'auteur.",
+        rules: [
+          "Forme générale: be + participe passé.",
+          "Present passive: The room is cleaned every day.",
+          "Past passive: The letter was sent yesterday.",
+          "Utilise by seulement si l'auteur est important.",
+          "La passive est fréquente dans les informations, descriptions et processus."
+        ],
+        formulas: ["am/is/are + past participle", "was/were + past participle", "by + agent"],
+        examples: [
+          ["English is spoken in many countries.", "L'anglais est parlé dans beaucoup de pays."],
+          ["The email was sent at 9.", "L'e-mail a été envoyé à 9 heures."],
+          ["The cake was made by Ana.", "Le gâteau a été fait par Ana."]
+        ],
+        mistakes: [
+          ["The car is wash.", "The car is washed.", "Passive = be + participe passé."],
+          ["The book wrote by him.", "The book was written by him.", "Il faut be."]
+        ],
+        memory: "Passive = be indique le temps, le participe passé porte l'action.",
+        flash: [
+          ["Present passive: speak", "is/are spoken"],
+          ["Past passive: write", "was/were written"],
+          ["Passive formula", "be + past participle"]
+        ],
+        quiz: [
+          { q: "Complète: The window ___ broken yesterday.", choices: ["is", "was", "did", "has"], a: 1, why: "Yesterday: past passive = was broken." },
+          { q: "Phrase correcte.", choices: ["English speaks here.", "English is spoken here.", "English is speak here.", "English spoken here by."], a: 1, why: "Be + past participle." },
+          { q: "Participe passé de write.", choices: ["wrote", "written", "writing", "writes"], a: 1, why: "Write -> wrote -> written." }
+        ],
+        write: "Décris comment un café est préparé en 6 phrases à la passive."
+      },
+      {
+        id: "b1-relative",
+        level: "B1",
+        title: "Propositions relatives",
+        goal: "Relier des idées avec who, which, that, where.",
+        rules: [
+          "Who pour les personnes: The woman who called you.",
+          "Which pour les choses/animaux: The book which I bought.",
+          "That peut remplacer who/which dans beaucoup de relatives définissantes.",
+          "Where pour un lieu: The city where I was born.",
+          "La relative définissante donne une information nécessaire."
+        ],
+        formulas: ["person + who/that", "thing + which/that", "place + where"],
+        examples: [
+          ["He's the man who helped me.", "C'est l'homme qui m'a aidé."],
+          ["This is the phone that I bought.", "C'est le téléphone que j'ai acheté."],
+          ["Lisbon is the city where I grew up.", "Lisbonne est la ville où j'ai grandi."]
+        ],
+        mistakes: [
+          ["The person which called", "The person who called", "Personne = who."],
+          ["The place which I live", "The place where I live", "Lieu avec idée de 'où' = where."]
+        ],
+        memory: "Who = humain, which = chose, where = lieu.",
+        flash: [
+          ["Personne", "who / that"],
+          ["Chose", "which / that"],
+          ["Lieu", "where"]
+        ],
+        quiz: [
+          { q: "Complète: The woman ___ lives next door is nice.", choices: ["which", "who", "where", "what"], a: 1, why: "Woman est une personne." },
+          { q: "Complète: This is the restaurant ___ we met.", choices: ["who", "which", "where", "whose"], a: 2, why: "Restaurant comme lieu: where." },
+          { q: "Complète: The film ___ I watched was great.", choices: ["who", "where", "that", "whose"], a: 2, why: "That peut remplacer which pour une chose." }
+        ],
+        write: "Présente 5 personnes, lieux ou objets importants avec des relatives."
+      },
+      {
+        id: "b1-reported",
+        level: "B1",
+        title: "Discours rapporté",
+        goal: "Rapporter ce que quelqu'un a dit, demandé ou expliqué.",
+        rules: [
+          "Say/tell: He said that..., He told me that...",
+          "Quand le verbe introducteur est au passé, on recule souvent le temps: present -> past, will -> would, can -> could.",
+          "Questions rapportées: She asked where I lived. Pas d'inversion.",
+          "Pronoms et temps changent selon le contexte."
+        ],
+        formulas: ["said that + clause", "told + object + that", "asked + wh + subject + verb"],
+        examples: [
+          ["She said she was tired.", "Elle a dit qu'elle était fatiguée."],
+          ["He told me he could help.", "Il m'a dit qu'il pouvait aider."],
+          ["They asked where I lived.", "Ils ont demandé où j'habitais."]
+        ],
+        mistakes: [
+          ["He told that he was busy.", "He said that he was busy / He told me that...", "Tell a besoin d'un objet."],
+          ["She asked where did I live.", "She asked where I lived.", "Question rapportée sans inversion."]
+        ],
+        memory: "Dans une question rapportée, l'ordre redevient sujet + verbe.",
+        flash: [
+          ["say vs tell", "say something / tell someone"],
+          ["will ->", "would"],
+          ["can ->", "could"]
+        ],
+        quiz: [
+          { q: "Phrase correcte.", choices: ["He told that he was ill.", "He told me that he was ill.", "He said me that he was ill.", "He asked me that he was ill."], a: 1, why: "Tell + objet." },
+          { q: "Question rapportée correcte.", choices: ["She asked where I lived.", "She asked where did I live.", "She asked where do I live.", "She asked where lived I."], a: 0, why: "Pas d'inversion en discours rapporté." },
+          { q: "Transformation de will.", choices: ["would", "was", "did", "had"], a: 0, why: "Will recule souvent en would." }
+        ],
+        write: "Rapporte 6 phrases qu'une personne t'a dites récemment."
+      },
+      {
+        id: "b1-linkers",
+        level: "B1",
+        title: "Connecteurs, ponctuation et style clair",
+        goal: "Écrire des paragraphes fluides et précis.",
+        rules: [
+          "Addition: also, too, as well, in addition.",
+          "Contraste: but, however, although, whereas.",
+          "Cause/conséquence: because, so, therefore, as a result.",
+          "Exemple: for example, such as.",
+          "Ponctuation: however et therefore prennent souvent une virgule après eux au début de phrase."
+        ],
+        formulas: ["Although + clause, main clause", "Because + reason", "However, + contrast"],
+        examples: [
+          ["Although it was late, we continued.", "Bien qu'il soit tard, nous avons continué."],
+          ["I was tired, so I went home.", "J'étais fatigué, donc je suis rentré."],
+          ["However, the result was good.", "Cependant, le résultat était bon."]
+        ],
+        mistakes: [
+          ["Because I was tired. I went home.", "Because I was tired, I went home.", "Because introduit une subordonnée."],
+          ["Although it was raining, but we went out.", "Although it was raining, we went out.", "Ne combine pas although et but."]
+        ],
+        memory: "Un connecteur doit montrer une relation: ajouter, opposer, expliquer ou conclure.",
+        flash: [
+          ["Contraste formel", "however"],
+          ["Cause", "because"],
+          ["Exemple", "for example / such as"]
+        ],
+        quiz: [
+          { q: "Choisis le connecteur: I was hungry, ___ I made dinner.", choices: ["because", "so", "although", "whereas"], a: 1, why: "So introduit la conséquence." },
+          { q: "Phrase correcte.", choices: ["Although I was tired, but I studied.", "Although I was tired, I studied.", "I although was tired.", "Although tired but studied."], a: 1, why: "Although suffit, pas besoin de but." },
+          { q: "Connecteur de contraste.", choices: ["therefore", "however", "because", "for example"], a: 1, why: "However introduit un contraste." }
+        ],
+        write: "Écris un paragraphe B1 sur ton apprentissage avec although, because, so et however."
+      }
+    ];
+
+    function buildSocialWorkTccCourse() {
+      const unit = (level, title, goal, grammar, terms, academicMove, quiz, flash, write, oralTask) => ({
+        id: `${level.toLowerCase()}-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+        level,
+        title,
+        goal,
+        rules: [
+          grammar,
+          academicMove,
+          "Contexte Belgique francophone: relie le vocabulaire au CPAS/OCMW, aux services sociaux belges, aux publics accompagnés, aux droits sociaux ou à la recherche de terrain.",
+          "Méthode TFE: garde une phrase courte, une idée par phrase, puis ajoute progressivement justification, source, exemple et nuance."
+        ],
+        formulas: [
+          "claim + evidence + example",
+          "context + population + need",
+          "source + finding + implication"
+        ],
+        examples: [
+          [terms[0], "Expression à écouter et réutiliser avec YouGlish."],
+          [`This section focuses on ${terms[1]}.`, "Cette section porte sur le thème étudié."],
+          [`The data suggest that ${terms[2]}.`, "Les données suggèrent une idée à discuter."]
+        ],
+        mistakes: [
+          ["The social work help people.", "Social work helps people.", "Social work est singulier."],
+          ["I will make a research.", "I will conduct research.", "En anglais académique, on dit conduct research."]
+        ],
+        memory: "Pour ton TFE: définir, contextualiser, analyser, nuancer, puis conclure.",
+        flash,
+        quiz,
+        write,
+        youglish: terms,
+        oralTask
+      });
+
+      return [
+        unit("A1", "Se présenter comme étudiant en service social",
+          "Dire qui l'on est, son sujet général et son contexte d'étude.",
+          "Présent simple avec be et verbes de base: I am, I study, I work with, I am interested in.",
+          ["social work", "student", "Belgium", "community", "support"],
+          "Écrire une phrase d'identité académique: I am a social work student in Belgium.",
+          [
+            { q: "Complète: I ___ a social work student.", choices: ["am", "is", "are", "be"], a: 0, why: "Avec I, on utilise am." },
+            { q: "Choisis la phrase correcte.", choices: ["I study social work.", "I studies social work.", "I am study social work.", "I studying social work."], a: 0, why: "Avec I au présent simple: study." },
+            { q: "Traduction naturelle de 'en Belgique'.", choices: ["on Belgium", "at Belgium", "in Belgium", "to Belgium"], a: 2, why: "Pays: in Belgium." }
+          ],
+          [["I am interested in...", "Je m'intéresse à..."], ["social work student", "étudiant en service social"], ["in Belgium", "en Belgique"]],
+          "Écris 6 phrases pour te présenter, présenter ta formation et ton intérêt pour le service social.",
+          "Cherche social work student, écoute 3 exemples, puis enregistre-toi en disant ta présentation en 30 secondes."
+        ),
+        unit("A1", "Décrire une personne accompagnée",
+          "Présenter une personne, une famille ou un groupe sans stigmatiser.",
+          "Have/has, adjectifs simples et articles a/an/the.",
+          ["single parent", "young person", "older adult", "family support", "housing"],
+          "Utiliser un langage respectueux: a person experiencing homelessness plutôt que a homeless person quand le contexte l'exige.",
+          [
+            { q: "Complète: She ___ two children.", choices: ["have", "has", "is", "are"], a: 1, why: "She prend has." },
+            { q: "Expression plus respectueuse.", choices: ["a poor", "a person in poverty", "the poorness", "a poverty"], a: 1, why: "Person-first language est plus professionnel." },
+            { q: "Article correct: ___ older adult.", choices: ["a", "an", "the an", "no"], a: 1, why: "Older commence par un son voyelle." }
+          ],
+          [["She has...", "Elle a..."], ["a person experiencing...", "une personne vivant..."], ["family support", "soutien familial"]],
+          "Décris en 8 phrases une situation fictive d'accompagnement, avec un vocabulaire respectueux.",
+          "Cherche person experiencing homelessness et older adult, répète les phrases en imitant l'intonation."
+        ),
+        unit("A1", "Situer un service social",
+          "Expliquer où se trouve un service, quand il ouvre et à qui il s'adresse.",
+          "Prépositions de lieu et de temps: in, at, on, near, between, from...to.",
+          ["social service", "appointment", "opening hours", "neighbourhood", "welfare office"],
+          "Donner une information pratique claire: The service is open on Monday from 9 to 12.",
+          [
+            { q: "Complète: The office opens ___ 9.", choices: ["in", "on", "at", "to"], a: 2, why: "Heure précise: at." },
+            { q: "Complète: The meeting is ___ Monday.", choices: ["at", "on", "in", "near"], a: 1, why: "Jour: on." },
+            { q: "Lieu: The service is ___ Brussels.", choices: ["in", "on", "at", "from"], a: 0, why: "Ville: in Brussels." }
+          ],
+          [["opening hours", "heures d'ouverture"], ["by appointment", "sur rendez-vous"], ["near the station", "près de la gare"]],
+          "Écris une fiche pratique pour un service social fictif: lieu, horaires, public, contact.",
+          "Cherche by appointment et welfare office, puis lis ta fiche à voix haute."
+        ),
+        unit("A1", "Poser des questions de base en entretien",
+          "Former des questions simples utiles lors d'un premier entretien.",
+          "Questions avec be, do/does et mots interrogatifs: who, what, where, when, why, how.",
+          ["How can I help you", "What do you need", "Where do you live", "income", "health insurance"],
+          "Préparer des questions ouvertes, courtes et non jugeantes.",
+          [
+            { q: "Question correcte.", choices: ["Where you live?", "Where do you live?", "Where are live?", "Where does you live?"], a: 1, why: "Where + do + sujet + verbe." },
+            { q: "Question ouverte.", choices: ["Are you poor?", "What support do you need?", "You need money?", "Why no job?"], a: 1, why: "Elle est plus respectueuse et ouverte." },
+            { q: "Complète: How ___ I help you?", choices: ["do", "can", "am", "does"], a: 1, why: "Formule courante: How can I help you?" }
+          ],
+          [["How can I help you?", "Comment puis-je vous aider ?"], ["What support do you need?", "De quel soutien avez-vous besoin ?"], ["Could you tell me...?", "Pourriez-vous me dire... ?"]],
+          "Écris 10 questions pour un premier entretien social.",
+          "Cherche How can I help you et Could you tell me, puis entraîne-toi avec une intonation douce."
+        ),
+
+        unit("A2", "Raconter une situation sociale au passé",
+          "Rédiger une note courte sur ce qui s'est passé.",
+          "Past simple régulier et irrégulier: visited, met, said, reported, referred.",
+          ["case note", "home visit", "referred to", "reported", "follow-up"],
+          "Structurer un fait passé: date + action + personne concernée + suite prévue.",
+          [
+            { q: "Complète: The social worker ___ the family yesterday.", choices: ["visit", "visited", "visits", "visiting"], a: 1, why: "Yesterday indique le past simple." },
+            { q: "Past de meet.", choices: ["meeted", "met", "meet", "meeting"], a: 1, why: "Meet est irrégulier: met." },
+            { q: "Question correcte.", choices: ["Did she contacted?", "Did she contact?", "Does she contacted?", "Was she contact?"], a: 1, why: "Did + verbe base." }
+          ],
+          [["case note", "note de dossier"], ["home visit", "visite à domicile"], ["follow-up", "suivi"]],
+          "Rédige une note de dossier fictive de 100 mots au past simple.",
+          "Cherche case note et follow-up, écoute 5 occurrences, puis résume la situation oralement."
+        ),
+        unit("A2", "Comparer des besoins et des services",
+          "Comparer plusieurs options d'accompagnement.",
+          "Comparatifs et superlatifs: more appropriate, less accessible, the most urgent.",
+          ["more accessible", "less effective", "urgent need", "barrier", "service user"],
+          "Justifier un choix: This option is more appropriate because...",
+          [
+            { q: "Complète: This service is ___ accessible.", choices: ["more", "most", "many", "much"], a: 0, why: "Adjectif long: more accessible." },
+            { q: "Superlatif correct.", choices: ["the urgentest", "the most urgent", "more urgentest", "most urgently"], a: 1, why: "Urgent: the most urgent." },
+            { q: "Phrase correcte.", choices: ["more better", "better", "more good", "the betterest"], a: 1, why: "Good -> better." }
+          ],
+          [["more accessible than", "plus accessible que"], ["the most urgent need", "le besoin le plus urgent"], ["service user", "usager du service"]],
+          "Compare deux services sociaux en Belgique francophone en 8 phrases.",
+          "Cherche more accessible et urgent need, puis prononce 5 comparaisons."
+        ),
+        unit("A2", "Exprimer obligation, conseil et droits",
+          "Parler de ce qu'une personne doit, peut ou devrait faire.",
+          "Modaux: can, must, should, have to, do not have to.",
+          ["legal obligation", "right to housing", "should apply", "must provide", "can access"],
+          "Distinguer obligation juridique, conseil professionnel et possibilité.",
+          [
+            { q: "Phrase correcte.", choices: ["She can applies.", "She can apply.", "She cans apply.", "She can to apply."], a: 1, why: "Modal + verbe base." },
+            { q: "Conseil.", choices: ["You should contact the service.", "You mustn't contact the service.", "You can to contact.", "You has to contact."], a: 0, why: "Should exprime un conseil." },
+            { q: "Obligation externe.", choices: ["have to", "can to", "shoulded", "must to"], a: 0, why: "Have to exprime souvent une obligation externe." }
+          ],
+          [["right to housing", "droit au logement"], ["You should apply", "Vous devriez faire une demande"], ["can access", "peut accéder"]],
+          "Écris une page de conseils simples pour une personne qui cherche un logement.",
+          "Cherche right to housing et should apply, puis reformule les phrases à voix haute."
+        ),
+        unit("A2", "Décrire un projet de recherche",
+          "Présenter un futur sujet de TFE et ses étapes.",
+          "Futur avec going to, will et present continuous.",
+          ["research project", "research question", "fieldwork", "interview", "literature review"],
+          "Annoncer un plan: I am going to examine..., I will compare..., I am interviewing...",
+          [
+            { q: "Complète: I ___ going to interview social workers.", choices: ["am", "is", "are", "will"], a: 0, why: "I am going to." },
+            { q: "Will correct.", choices: ["I will to analyse.", "I will analyse.", "I will analysing.", "I will analyses."], a: 1, why: "Will + verbe base." },
+            { q: "Expression académique.", choices: ["make interviews", "conduct interviews", "do interviewees", "create interview"], a: 1, why: "On dit conduct interviews." }
+          ],
+          [["research question", "question de recherche"], ["literature review", "revue de littérature"], ["fieldwork", "travail de terrain"]],
+          "Rédige un plan de TFE en 120 mots avec going to et will.",
+          "Cherche research question et literature review, puis présente ton projet en 1 minute."
+        ),
+
+        unit("B1", "Formuler une problématique",
+          "Passer d'un thème général à une question de recherche claire pour un TFE ou mémoire belge.",
+          "Present perfect, cause et conséquence: has increased, has led to, because, therefore.",
+          ["research problem", "has increased", "social exclusion", "access to services", "therefore"],
+          "Construire une problématique: observation + tension + population + question.",
+          [
+            { q: "Complète: Access to services ___ become more complex.", choices: ["have", "has", "did", "was"], a: 1, why: "Access est singulier: has become." },
+            { q: "Connecteur de conséquence.", choices: ["although", "therefore", "whereas", "such as"], a: 1, why: "Therefore indique une conséquence." },
+            { q: "Expression correcte.", choices: ["research problematic", "research problem", "problematic research", "problem research"], a: 1, why: "Research problem est naturel." }
+          ],
+          [["research problem", "problématique"], ["has led to", "a conduit à"], ["access to services", "accès aux services"]],
+          "Écris une problématique de TFE en 150 mots sur un enjeu de service social en Belgique.",
+          "Cherche research problem et has led to, puis lis ta problématique avec pauses logiques."
+        ),
+        unit("B1", "Décrire une méthodologie",
+          "Expliquer comment les données seront collectées et analysées.",
+          "Passive voice et séquence: data are collected, interviews were conducted, first, then, finally.",
+          ["data collection", "semi-structured interview", "participants", "sample", "analysis"],
+          "Écrire une méthode claire: population, outil, procédure, limites.",
+          [
+            { q: "Passive correcte.", choices: ["Data collects.", "Data are collected.", "Data is collect.", "Data collected by."], a: 1, why: "Passive: be + participe passé." },
+            { q: "Expression correcte.", choices: ["semi-structured interview", "half-structured talking", "middle interview", "semi interview structured"], a: 0, why: "Terme académique standard." },
+            { q: "Connecteur de séquence.", choices: ["whereas", "first", "although", "despite"], a: 1, why: "First organise la procédure." }
+          ],
+          [["data collection", "collecte de données"], ["participants", "participants"], ["sample", "échantillon"]],
+          "Rédige une méthodologie simple de 180 mots pour ton TFE.",
+          "Cherche semi-structured interview et data collection, puis explique ta méthode oralement."
+        ),
+        unit("B1", "Résumer une source académique",
+          "Lire un article et en faire un résumé utile pour la revue de littérature.",
+          "Reported speech et verbes académiques: argues, suggests, shows, points out.",
+          ["the author argues", "the study shows", "findings", "evidence", "according to"],
+          "Résumer sans copier: auteur + idée principale + preuve + utilité pour ton TFE.",
+          [
+            { q: "Expression correcte.", choices: ["According with", "According to", "According from", "According by"], a: 1, why: "On dit according to." },
+            { q: "Verbe académique.", choices: ["says me", "argues", "tells that", "speaks that"], a: 1, why: "Argues est courant dans un résumé académique." },
+            { q: "Findings signifie:", choices: ["financements", "résultats", "amendes", "dossiers"], a: 1, why: "Findings = résultats d'une étude." }
+          ],
+          [["according to", "selon"], ["the study shows", "l'étude montre"], ["findings", "résultats"]],
+          "Résume une source fictive en 150 mots avec according to, argues, shows et findings.",
+          "Cherche the study shows et according to, puis lis ton résumé avec une voix neutre."
+        ),
+        unit("B1", "Nuancer une analyse sociale",
+          "Éviter les généralisations et exprimer des limites.",
+          "Modalisation: may, might, can, tend to, in some cases, not necessarily.",
+          ["may indicate", "might suggest", "in some cases", "not necessarily", "tend to"],
+          "Nuancer une interprétation: The results may suggest..., but they do not necessarily prove...",
+          [
+            { q: "Expression de prudence.", choices: ["It proves always", "It may indicate", "It is all people", "It surely obliges"], a: 1, why: "May indique une hypothèse prudente." },
+            { q: "Après might:", choices: ["to suggest", "suggests", "suggest", "suggested"], a: 2, why: "Modal + verbe base." },
+            { q: "Expression naturelle.", choices: ["in some cases", "in some case", "on some cases", "at some cases"], a: 0, why: "Forme fixe: in some cases." }
+          ],
+          [["may indicate", "peut indiquer"], ["not necessarily", "pas nécessairement"], ["tend to", "avoir tendance à"]],
+          "Réécris 6 affirmations trop fortes en phrases nuancées pour un TFE.",
+          "Cherche may indicate et not necessarily, puis répète les phrases en insistant sur la prudence."
+        ),
+
+        unit("B2", "Écrire une introduction de TFE",
+          "Construire une introduction académique complète.",
+          "Phrases complexes avec although, while, whereas, despite, however.",
+          ["thesis introduction", "scope of the study", "research gap", "aim of this study", "however"],
+          "Introduction: contexte belge francophone + problème + lacune + objectif + structure.",
+          [
+            { q: "Expression correcte.", choices: ["aim of this study", "goal from this study", "objective to this study", "aim in this study"], a: 0, why: "Aim of this study est naturel." },
+            { q: "Connecteur de contraste.", choices: ["because", "however", "therefore", "for example"], a: 1, why: "However marque le contraste." },
+            { q: "Après despite:", choices: ["despite the difficulty", "despite it is difficult", "despite of difficulty", "despite difficult"], a: 0, why: "Despite + nom/groupe nominal." }
+          ],
+          [["research gap", "lacune de recherche"], ["scope of the study", "périmètre de l'étude"], ["aim of this study", "objectif de cette étude"]],
+          "Rédige une introduction de 250 mots pour un TFE en service social en Belgique francophone.",
+          "Cherche research gap et aim of this study, puis présente l'introduction en 90 secondes."
+        ),
+        unit("B2", "Présenter le cadre belge",
+          "Décrire institutions, compétences et acteurs sans simplifier excessivement.",
+          "Relative clauses et appositions: which, where, whose, including, such as.",
+          ["Public Centre for Social Welfare", "municipality", "regional policy", "federal level", "social assistance"],
+          "Définir les institutions: The CPAS/OCMW, which operates at municipal level, provides...",
+          [
+            { q: "Relative correcte.", choices: ["The CPAS which provides support", "The CPAS who provides support", "The CPAS where provides support", "The CPAS what provides support"], a: 0, why: "Institution/chose: which." },
+            { q: "Niveau fédéral.", choices: ["federal level", "federation floor", "state stage", "federal grade"], a: 0, why: "Federal level est l'expression correcte." },
+            { q: "Including sert à:", choices: ["exclure", "donner des exemples inclus", "nier", "comparer"], a: 1, why: "Including introduit des éléments inclus." }
+          ],
+          [["Public Centre for Social Welfare", "CPAS/OCMW"], ["municipality", "commune"], ["social assistance", "aide sociale"]],
+          "Écris 220 mots expliquant un acteur du système social belge francophone à un lecteur anglophone.",
+          "Cherche social assistance et federal level, puis explique la différence entre deux niveaux de pouvoir."
+        ),
+        unit("B2", "Analyser des entretiens",
+          "Décrire des thèmes, citations et interprétations avec précision.",
+          "Verbes de discours et prudence analytique: participants reported, emphasized, described, perceived.",
+          ["participants reported", "theme", "coding", "interview excerpt", "perceived barrier"],
+          "Analyse qualitative: thème + extrait + interprétation + lien avec la littérature.",
+          [
+            { q: "Expression correcte.", choices: ["participants reported", "participants reporteds", "participants told about", "participants speaked"], a: 0, why: "Reported est correct au passé." },
+            { q: "Coding en recherche qualitative signifie:", choices: ["programmation", "codage des données", "appel téléphonique", "code postal"], a: 1, why: "Coding = codage analytique." },
+            { q: "Un extrait d'entretien:", choices: ["interview excerpt", "interview exit", "interview piece of mouth", "interview extracture"], a: 0, why: "Interview excerpt est naturel." }
+          ],
+          [["participants reported", "les participants ont rapporté"], ["coding", "codage"], ["perceived barrier", "obstacle perçu"]],
+          "Analyse deux citations fictives d'entretien en 250 mots.",
+          "Cherche participants reported et perceived barrier, puis lis une citation et ton interprétation."
+        ),
+        unit("B2", "Défendre une recommandation",
+          "Formuler des recommandations réalistes pour la pratique sociale.",
+          "Conditionnels et structures argumentatives: if, unless, provided that, would, should.",
+          ["policy recommendation", "provided that", "implementation", "stakeholders", "best practice"],
+          "Recommandation: problème + solution + condition + bénéfice + limite.",
+          [
+            { q: "First conditional correct.", choices: ["If services cooperate, outcomes may improve.", "If services will cooperate, outcomes improve.", "If services cooperated, outcomes will improved.", "If cooperate services, outcomes."], a: 0, why: "If + présent, modal + base." },
+            { q: "Stakeholders signifie:", choices: ["acteurs concernés", "bénéficiaires uniquement", "statistiques", "bâtiments"], a: 0, why: "Stakeholders = parties prenantes." },
+            { q: "Expression académique.", choices: ["policy recommendation", "politic recommandation", "recommend politics", "recommended policying"], a: 0, why: "Policy recommendation est standard." }
+          ],
+          [["policy recommendation", "recommandation politique/pratique"], ["stakeholders", "parties prenantes"], ["implementation", "mise en oeuvre"]],
+          "Rédige 3 recommandations argumentées pour améliorer un service social.",
+          "Cherche policy recommendation et stakeholders, puis défends une recommandation en 2 minutes."
+        ),
+
+        unit("C1", "Construire une revue de littérature critique",
+          "Comparer des auteurs et identifier débats, limites et apports.",
+          "Structures de concession et synthèse: while X argues..., Y emphasizes..., this suggests...",
+          ["critical literature review", "theoretical framework", "empirical evidence", "contradictory findings", "scholarly debate"],
+          "Synthèse critique: convergences, divergences, méthodes, limites, contribution à ton TFE.",
+          [
+            { q: "Expression correcte.", choices: ["critical literature review", "critic literature view", "critical review literature", "literature critic review"], a: 0, why: "Ordre standard: critical literature review." },
+            { q: "Contradictory findings signifie:", choices: ["résultats contradictoires", "résultats finaux", "preuves obligatoires", "lectures critiques"], a: 0, why: "Findings = résultats." },
+            { q: "Connecteur de concession.", choices: ["while", "so", "because", "for instance"], a: 0, why: "While peut contraster deux positions." }
+          ],
+          [["scholarly debate", "débat scientifique"], ["empirical evidence", "données empiriques"], ["theoretical framework", "cadre théorique"]],
+          "Rédige 350 mots comparant deux positions théoriques en service social.",
+          "Cherche scholarly debate et empirical evidence, puis résume le débat sans lire tes notes."
+        ),
+        unit("C1", "Écrire une analyse éthique",
+          "Traiter confidentialité, consentement, pouvoir et vulnérabilité.",
+          "Nominalisations et vocabulaire abstrait: confidentiality, informed consent, power imbalance, accountability.",
+          ["confidentiality", "informed consent", "power imbalance", "ethical dilemma", "accountability"],
+          "Analyse éthique: principe + tension + risque + choix justifié + conséquence.",
+          [
+            { q: "Consentement éclairé.", choices: ["informed consent", "informed agreementation", "clear accept", "consent informedly"], a: 0, why: "Informed consent est le terme standard." },
+            { q: "Power imbalance signifie:", choices: ["déséquilibre de pouvoir", "manque d'électricité", "force physique", "égalité parfaite"], a: 0, why: "Concept éthique/professionnel." },
+            { q: "Nom abstrait correct.", choices: ["confidentiality", "confidential", "confidently", "confidence person"], a: 0, why: "Confidentiality = confidentialité." }
+          ],
+          [["ethical dilemma", "dilemme éthique"], ["informed consent", "consentement éclairé"], ["accountability", "responsabilité/redevabilité"]],
+          "Rédige une analyse éthique de 300 mots sur un entretien de recherche.",
+          "Cherche informed consent et ethical dilemma, puis explique le dilemme oralement avec nuance."
+        ),
+        unit("C1", "Interpréter des résultats avec prudence",
+          "Rédiger une discussion qui relie données, théorie et limites.",
+          "Hedging avancé: appears to, is likely to, may be partly explained by, should be interpreted with caution.",
+          ["should be interpreted with caution", "appears to", "partly explained by", "limitations", "implications for practice"],
+          "Discussion: résultat + interprétation prudente + comparaison littérature + implication pratique.",
+          [
+            { q: "Formule prudente.", choices: ["proves totally", "appears to suggest", "is always true", "without any limit"], a: 1, why: "Appears to suggest nuance l'analyse." },
+            { q: "Limitations correspond à:", choices: ["limites de l'étude", "obligations", "traductions", "permissions"], a: 0, why: "Limitations = limites méthodologiques." },
+            { q: "Expression correcte.", choices: ["implications for practice", "implications to practise", "practice implications for", "implicated practices"], a: 0, why: "Expression académique courante." }
+          ],
+          [["limitations", "limites"], ["implications for practice", "implications pour la pratique"], ["appears to", "semble"]],
+          "Rédige une discussion de 350 mots à partir de trois résultats fictifs.",
+          "Cherche should be interpreted with caution, puis lis une discussion avec un ton académique."
+        ),
+        unit("C1", "Préparer une défense orale de TFE",
+          "Présenter et défendre son travail devant un jury.",
+          "Signposting oral: I will first..., let me clarify..., this leads me to..., to conclude.",
+          ["thesis defense", "let me clarify", "to conclude", "this leads me to", "I would argue that"],
+          "Défense orale: accroche, question, méthode, résultats, limites, contribution.",
+          [
+            { q: "Formule de clarification.", choices: ["Let me clarify", "Let me clear", "I clarify me", "Make me clear"], a: 0, why: "Let me clarify est naturel." },
+            { q: "Thesis defense signifie:", choices: ["défense orale du TFE/mémoire", "attaque de thèse", "protection juridique", "définition"], a: 0, why: "Defense = défense orale." },
+            { q: "Expression argumentative.", choices: ["I would argue that", "I argue me that", "I am argue that", "I would to argue"], a: 0, why: "Would + verbe base." }
+          ],
+          [["thesis defense", "défense orale"], ["let me clarify", "permettez-moi de clarifier"], ["I would argue that", "je soutiendrais que"]],
+          "Écris le script d'une présentation de 3 minutes pour ton TFE.",
+          "Cherche thesis defense et let me clarify, puis entraîne-toi debout avec minuterie."
+        ),
+
+        unit("C2", "Rédiger avec précision conceptuelle",
+          "Atteindre un style académique précis, dense et lisible.",
+          "Collocations avancées, nominalisation maîtrisée et reformulation concise.",
+          ["conceptual precision", "structural inequality", "intersectionality", "welfare regime", "professional discretion"],
+          "Définir un concept: terme + tradition théorique + usage dans le TFE + limite.",
+          [
+            { q: "Collocation correcte.", choices: ["structural inequality", "structure inequality", "inequality structural", "structurally inequality"], a: 0, why: "Structural inequality est la collocation." },
+            { q: "Professional discretion signifie:", choices: ["marge d'appréciation professionnelle", "secret professionnel uniquement", "discrétion personnelle", "absence de règle"], a: 0, why: "Concept important en travail social." },
+            { q: "Conceptual precision signifie:", choices: ["précision conceptuelle", "prévision conceptuelle", "pression conceptuelle", "concept simplifié"], a: 0, why: "Expression C2 utile pour la rédaction." }
+          ],
+          [["structural inequality", "inégalité structurelle"], ["intersectionality", "intersectionnalité"], ["professional discretion", "marge d'appréciation professionnelle"]],
+          "Réécris 5 phrases vagues de ton TFE en phrases conceptuellement précises.",
+          "Cherche professional discretion et structural inequality, puis explique chaque concept sans traduction."
+        ),
+        unit("C2", "Écrire une argumentation critique avancée",
+          "Développer une position personnelle solide sans perdre la rigueur.",
+          "Structures emphatiques et concessives: it is not merely..., rather, insofar as, nevertheless.",
+          ["insofar as", "nevertheless", "it is not merely", "rather", "critical stance"],
+          "Argumentation C2: thèse + objection forte + réponse nuancée + portée limitée.",
+          [
+            { q: "Connecteur de contraste soutenu.", choices: ["nevertheless", "because", "also", "for example"], a: 0, why: "Nevertheless marque un contraste soutenu." },
+            { q: "Rather sert souvent à:", choices: ["corriger/orienter l'argument", "donner une date", "poser une question", "compter"], a: 0, why: "Rather reformule ou oppose." },
+            { q: "Critical stance signifie:", choices: ["position critique", "posture médicale", "station critique", "critique personnelle agressive"], a: 0, why: "Stance = posture/position." }
+          ],
+          [["insofar as", "dans la mesure où"], ["nevertheless", "néanmoins"], ["critical stance", "position critique"]],
+          "Rédige 400 mots défendant une position critique sur une politique sociale en Belgique francophone.",
+          "Cherche insofar as et nevertheless, puis présente ton argument en 2 minutes avec objection et réponse."
+        ),
+        unit("C2", "Finaliser résumé, abstract et conclusion",
+          "Produire un abstract clair et une conclusion à forte valeur académique.",
+          "Compression, voix active/passive contrôlée, transitions finales et mots-clés.",
+          ["abstract", "key findings", "contribution", "further research", "policy implications"],
+          "Abstract: contexte + objectif + méthode + résultats + contribution en peu de mots.",
+          [
+            { q: "Key findings signifie:", choices: ["résultats principaux", "clés perdues", "conclusions secondaires", "mots-clés"], a: 0, why: "Key findings = résultats principaux." },
+            { q: "Further research signifie:", choices: ["recherches futures", "recherche terminée", "recherche lointaine uniquement", "plus de chercheurs"], a: 0, why: "Expression standard en conclusion." },
+            { q: "Contribution académique.", choices: ["contribution", "contribuition", "contribute of", "contributive"], a: 0, why: "Contribution est le nom correct." }
+          ],
+          [["abstract", "résumé académique"], ["key findings", "résultats principaux"], ["policy implications", "implications politiques"]],
+          "Rédige un abstract de 180 mots pour accompagner ton résumé et une conclusion de 250 mots pour ton TFE.",
+          "Cherche key findings et policy implications, puis lis ton abstract en visant clarté et rythme."
+        ),
+        unit("C2", "Réviser le TFE comme un auteur anglophone",
+          "Relire style, cohérence, transitions et précision terminologique.",
+          "Édition avancée: cohesion, coherence, concision, register, reader guidance.",
+          ["coherence", "cohesion", "academic register", "reader guidance", "line editing"],
+          "Checklist finale: chaque paragraphe annonce, développe, prouve et relie.",
+          [
+            { q: "Coherence concerne surtout:", choices: ["la logique globale", "la couleur du texte", "la vitesse de lecture", "le nombre de pages"], a: 0, why: "Coherence = logique et clarté d'ensemble." },
+            { q: "Academic register signifie:", choices: ["registre académique", "registre d'inscription", "liste d'étudiants", "signature"], a: 0, why: "Register = niveau/style de langue." },
+            { q: "Line editing correspond à:", choices: ["révision phrase par phrase", "ligne téléphonique", "mise en ligne", "alignement graphique"], a: 0, why: "Line editing = édition fine du texte." }
+          ],
+          [["coherence", "cohérence"], ["academic register", "registre académique"], ["line editing", "révision ligne par ligne"]],
+          "Prends un paragraphe de ton TFE et révise-le en 4 passes: clarté, preuve, style, précision.",
+          "Cherche academic register et coherence, puis lis avant/après pour entendre l'amélioration."
+        )
+      ];
+    }
+
+    lessons = buildSocialWorkTccCourse();
+
+    function storageGet(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+
+    function storageSet(key, value) {
+      try { localStorage.setItem(key, value); } catch { /* Progression disabled by browser settings. */ }
+    }
+
+    function storageRemove(key) {
+      try { localStorage.removeItem(key); } catch { /* Progression disabled by browser settings. */ }
+    }
+
+    function readSavedState() {
+      try { return JSON.parse(storageGet("englishCourseState") || "{}") || {}; } catch { return {}; }
+    }
+
+    const state = readSavedState();
+    state.done = state.done || {};
+    state.scores = state.scores || {};
+    state.marked = state.marked || {};
+    state.sound = state.sound !== false;
+    state.current = state.current || lessons[0].id;
+    if (!lessons.some((lesson) => lesson.id === state.current)) state.current = lessons[0].id;
+
+    const $ = (selector) => document.querySelector(selector);
+    const nav = $("#lessonNav");
+    const panels = {
+      lesson: $("#panel-lesson"),
+      flash: $("#panel-flash"),
+      practice: $("#panel-practice"),
+      writing: $("#panel-writing"),
+      dashboard: $("#panel-dashboard"),
+      verbs: $("#panel-verbs"),
+      resources: $("#panel-resources")
+    };
+
+    function save() {
+      storageSet("englishCourseState", JSON.stringify(state));
+      updateProgress();
+    }
+
+    let audioContext;
+    function playTone(type = "tap") {
+      if (!state.sound) return;
+      try {
+        if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioContext.currentTime;
+        const gain = audioContext.createGain();
+        gain.connect(audioContext.destination);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(type === "wrong" ? 0.075 : 0.055, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (type === "success" ? 0.34 : 0.18));
+
+        const notes = {
+          tap: [420],
+          flip: [520, 660],
+          success: [523.25, 659.25, 783.99],
+          wrong: [180, 132],
+          complete: [392, 523.25, 659.25, 880]
+        }[type] || [420];
+
+        notes.forEach((frequency, index) => {
+          const oscillator = audioContext.createOscillator();
+          oscillator.type = type === "wrong" ? "sawtooth" : "sine";
+          oscillator.frequency.setValueAtTime(frequency, now + index * 0.075);
+          oscillator.connect(gain);
+          oscillator.start(now + index * 0.075);
+          oscillator.stop(now + index * 0.075 + 0.13);
+        });
+      } catch {
+        state.sound = false;
+        updateSoundButton();
+      }
+    }
+
+    function updateSoundButton() {
+      document.body.classList.toggle("sound-off", !state.sound);
+      const label = $("#soundLabel");
+      if (label) label.textContent = state.sound ? "Sons activés" : "Sons coupés";
+    }
+
+    function celebrate() {
+      const root = $("#celebration");
+      if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const colors = ["#2563eb", "#168a5b", "#f59e0b", "#c2413a", "#7c3aed"];
+      root.innerHTML = "";
+      for (let i = 0; i < 24; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${8 + Math.random() * 84}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 180}ms`;
+        piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+        root.appendChild(piece);
+      }
+      setTimeout(() => root.innerHTML = "", 1200);
+    }
+
+    function currentLesson() {
+      return lessons.find((lesson) => lesson.id === state.current) || lessons[0];
+    }
+
+    function youglishUrl(term) {
+      return `https://youglish.com/pronounce/${encodeURIComponent(term)}/english`;
+    }
+
+    const portugueseBridge = {
+      "social work": "serviço social",
+      "student": "estudante",
+      "Belgium": "Bélgica",
+      "community": "comunidade",
+      "support": "apoio",
+      "single parent": "mãe/pai solo",
+      "young person": "jovem",
+      "older adult": "pessoa idosa",
+      "family support": "apoio familiar",
+      "housing": "habitação/moradia",
+      "social service": "serviço social",
+      "appointment": "consulta/agendamento",
+      "opening hours": "horário de funcionamento",
+      "neighbourhood": "bairro",
+      "welfare office": "serviço de assistência social",
+      "How can I help you": "Como posso ajudar?",
+      "What do you need": "Do que você precisa?",
+      "Where do you live": "Onde você mora?",
+      "income": "rendimento/renda",
+      "health insurance": "seguro de saúde",
+      "case note": "nota de processo",
+      "home visit": "visita domiciliar",
+      "referred to": "encaminhado para",
+      "reported": "relatou/foi relatado",
+      "follow-up": "acompanhamento",
+      "more accessible": "mais acessível",
+      "less effective": "menos eficaz",
+      "urgent need": "necessidade urgente",
+      "barrier": "barreira/obstáculo",
+      "service user": "usuário do serviço",
+      "legal obligation": "obrigação legal",
+      "right to housing": "direito à habitação",
+      "should apply": "deveria candidatar-se/fazer pedido",
+      "must provide": "deve fornecer",
+      "can access": "pode acessar",
+      "research project": "projeto de pesquisa",
+      "research question": "pergunta de pesquisa",
+      "fieldwork": "trabalho de campo",
+      "interview": "entrevista",
+      "literature review": "revisão da literatura",
+      "research problem": "problema de pesquisa",
+      "has increased": "aumentou",
+      "social exclusion": "exclusão social",
+      "access to services": "acesso aos serviços",
+      "therefore": "portanto",
+      "data collection": "coleta de dados",
+      "semi-structured interview": "entrevista semiestruturada",
+      "participants": "participantes",
+      "sample": "amostra",
+      "analysis": "análise",
+      "the author argues": "o autor argumenta",
+      "the study shows": "o estudo mostra",
+      "findings": "resultados",
+      "evidence": "evidência/prova",
+      "according to": "de acordo com",
+      "may indicate": "pode indicar",
+      "might suggest": "poderia sugerir",
+      "in some cases": "em alguns casos",
+      "not necessarily": "não necessariamente",
+      "tend to": "tender a",
+      "thesis introduction": "introdução do TFE",
+      "scope of the study": "escopo do estudo",
+      "research gap": "lacuna de pesquisa",
+      "aim of this study": "objetivo deste estudo",
+      "however": "no entanto",
+      "Public Centre for Social Welfare": "Centro Público de Ação Social",
+      "municipality": "município",
+      "regional policy": "política regional",
+      "federal level": "nível federal",
+      "social assistance": "assistência social",
+      "participants reported": "os participantes relataram",
+      "theme": "tema",
+      "coding": "codificação",
+      "interview excerpt": "trecho de entrevista",
+      "perceived barrier": "barreira percebida",
+      "policy recommendation": "recomendação de política pública",
+      "provided that": "desde que",
+      "implementation": "implementação",
+      "stakeholders": "partes interessadas",
+      "best practice": "boa prática",
+      "critical literature review": "revisão crítica da literatura",
+      "theoretical framework": "referencial teórico",
+      "empirical evidence": "evidência empírica",
+      "contradictory findings": "resultados contraditórios",
+      "scholarly debate": "debate acadêmico",
+      "confidentiality": "confidencialidade",
+      "informed consent": "consentimento informado",
+      "power imbalance": "desequilíbrio de poder",
+      "ethical dilemma": "dilema ético",
+      "accountability": "responsabilização/prestação de contas",
+      "should be interpreted with caution": "deve ser interpretado com cautela",
+      "appears to": "parece",
+      "partly explained by": "parcialmente explicado por",
+      "limitations": "limitações",
+      "implications for practice": "implicações para a prática",
+      "thesis defense": "defesa oral/apresentação do TFE",
+      "let me clarify": "deixe-me esclarecer",
+      "to conclude": "para concluir",
+      "this leads me to": "isso me leva a",
+      "I would argue that": "eu argumentaria que",
+      "conceptual precision": "precisão conceitual",
+      "structural inequality": "desigualdade estrutural",
+      "intersectionality": "interseccionalidade",
+      "welfare regime": "regime de bem-estar social",
+      "professional discretion": "discricionariedade profissional",
+      "insofar as": "na medida em que",
+      "nevertheless": "no entanto/ainda assim",
+      "it is not merely": "não é meramente",
+      "rather": "mas sim/antes",
+      "critical stance": "posição crítica",
+      "abstract": "resumo",
+      "key findings": "principais resultados",
+      "contribution": "contribuição",
+      "further research": "pesquisas futuras",
+      "policy implications": "implicações políticas",
+      "coherence": "coerência",
+      "cohesion": "coesão",
+      "academic register": "registro acadêmico",
+      "reader guidance": "orientação ao leitor",
+      "line editing": "revisão linha por linha"
+    };
+
+    const portugueseFalseFriends = [
+      ["actual", "real/current", "Em inglês, actual geralmente significa real. Atual é current."],
+      ["assist", "attend/help", "Assist significa ajudar. Assistir aula é attend a class."],
+      ["pretend", "intend", "Pretend significa fingir. Pretender fazer algo é intend to."],
+      ["college", "university/faculty", "College nem sempre equivale a faculdade no sentido português."],
+      ["eventually", "possibly/in the end", "Eventually significa finalmente/com o tempo, não eventualmente no sentido de talvez."]
+    ];
+
+    const portuguesePatterns = [
+      "Evite traduzir literalmente fazer uma pesquisa: use conduct research.",
+      "Não use have 25 years pour idade: em inglês, diga I am 25 years old.",
+      "Cuidado com of: acesso a serviços = access to services, não access of services.",
+      "Em inglês acadêmico, prefira frases diretas: sujeito + verbo + complemento.",
+      "Para TFE, pense em três passos: português claro, inglês simples, depois inglês acadêmico."
+    ];
+
+    const externalResources = [
+      {
+        name: "YouGlish English",
+        url: "https://youglish.com/",
+        use: "Écouter des mots et expressions dans des clips réels, comparer les accents et répéter les phrases du TFE.",
+        routine: "Cherche 3 expressions de l'unité, écoute 5 exemples, répète, puis écris une phrase académique."
+      },
+      {
+        name: "Memrise",
+        url: "https://www.memrise.com/",
+        use: "Mémoriser du vocabulaire avec répétition espacée et vidéos de locuteurs.",
+        routine: "Transforme le glossaire portugais → anglais en cartes mémoire."
+      },
+      {
+        name: "WordReference",
+        url: "https://www.wordreference.com/",
+        use: "Vérifier traduction, exemples, prononciation et usages en contexte.",
+        routine: "Avant d'utiliser un mot dans le TFE, vérifie la préposition et un exemple."
+      },
+      {
+        name: "Speechling",
+        url: "https://speechling.com/",
+        use: "Travailler la prononciation avec écoute, répétition et feedback oral.",
+        routine: "Entraîne les phrases de défense orale et les définitions de concepts."
+      },
+      {
+        name: "engVid",
+        url: "https://www.engvid.com/",
+        use: "Réviser grammaire, vocabulaire, prononciation, phrasal verbs et anglais académique.",
+        routine: "Choisis une leçon liée à la difficulté de l'unité, puis réécris 5 phrases."
+      },
+      {
+        name: "Easy English",
+        url: "https://www.easy-languages.org/languages/easy-english",
+        use: "Écouter de l'anglais authentique de rue, utile pour compréhension orale et naturel.",
+        routine: "Note 5 expressions naturelles, puis reformule-les dans un registre académique."
+      },
+      {
+        name: "EnglishClass101",
+        url: "https://www.youtube.com/user/ENGLISHCLASS101",
+        use: "Renforcer les bases, l'écoute et les automatismes de conversation.",
+        routine: "À utiliser surtout de A1 à B1 pour stabiliser les structures fréquentes."
+      },
+      {
+        name: "Speak English With Vanessa",
+        url: "https://www.youtube.com/user/theteachervanessa",
+        use: "Améliorer fluidité, confiance et oral naturel.",
+        routine: "Imite une minute d'audio, puis adapte le rythme à ta défense orale."
+      }
+    ];
+
+    const verbGroups = [
+      {
+        title: "Entretien et accompagnement social",
+        verbs: [
+          ["support", "apoiar", "The service supports families facing housing insecurity."],
+          ["assess", "avaliar", "The social worker assesses the person's needs."],
+          ["refer", "encaminhar", "The user was referred to a housing service."],
+          ["inform", "informar", "Professionals inform service users about their rights."],
+          ["advise", "aconselhar/orientar", "The team advises young people on available support."],
+          ["identify", "identificar", "The interview helps identify urgent needs."],
+          ["follow up", "acompanhar/dar seguimento", "The case requires regular follow-up."],
+          ["coordinate", "coordenar", "The CPAS/OCMW coordinates support with local partners."]
+        ]
+      },
+      {
+        title: "Méthodologie de TFE",
+        verbs: [
+          ["conduct", "realizar/conduzir", "I will conduct semi-structured interviews."],
+          ["collect", "coletar/recolher", "Data are collected through interviews and documents."],
+          ["analyse", "analisar", "The study analyses barriers to access."],
+          ["compare", "comparar", "This section compares two local services."],
+          ["examine", "examinar", "The TFE examines professional discretion."],
+          ["explore", "explorar", "The research explores service users' experiences."],
+          ["observe", "observar", "Fieldwork allows the student to observe practice."],
+          ["code", "codificar", "Interview excerpts are coded by theme."]
+        ]
+      },
+      {
+        title: "Analyse académique",
+        verbs: [
+          ["argue", "argumentar", "The author argues that access remains unequal."],
+          ["suggest", "sugerir", "The findings suggest a need for better coordination."],
+          ["indicate", "indicar", "These results may indicate a structural barrier."],
+          ["highlight", "destacar", "The data highlight the role of local policy."],
+          ["emphasise", "enfatizar", "Participants emphasise the importance of trust."],
+          ["demonstrate", "demonstrar", "The study demonstrates the limits of the current system."],
+          ["challenge", "questionar/desafiar", "This perspective challenges a purely individual explanation."],
+          ["clarify", "esclarecer", "This concept clarifies the ethical dilemma."]
+        ]
+      },
+      {
+        title: "Rédaction et recommandations",
+        verbs: [
+          ["define", "definir", "The introduction defines the research problem."],
+          ["describe", "descrever", "The methodology describes the sample and procedure."],
+          ["justify", "justificar", "The TFE justifies the choice of method."],
+          ["summarise", "resumir", "The conclusion summarises the key findings."],
+          ["recommend", "recomendar", "The study recommends improving access to information."],
+          ["implement", "implementar", "The recommendation could be implemented by local services."],
+          ["evaluate", "avaliar", "Future research should evaluate the intervention."],
+          ["conclude", "concluir", "The TFE concludes with implications for practice."]
+        ]
+      }
+    ];
+
+    function ptTerm(term) {
+      return portugueseBridge[term] || "traduza para o português no seu glossário";
+    }
+
+    function renderPortugueseBridge(lesson) {
+      const terms = lesson.youglish.slice(0, 5);
+      const traps = portugueseFalseFriends.slice(0, 3);
+      return `
+        <article class="bridge-box">
+          <h4>Português → English</h4>
+          <div class="bridge-grid">
+            <div>
+              <strong>Glossário ativo</strong>
+              <ul class="mini-list">
+                ${terms.map((term) => `<li><b>${ptTerm(term)}</b> → ${term}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <strong>Armadilhas para lusófonos</strong>
+              <ul class="mini-list">
+                ${traps.map(([bad, good, why]) => `<li><b>${bad}</b> → ${good}. ${why}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+          <p class="oral-task"><b>Rotina:</b> traduza primeiro do português para o inglês, escute no YouGlish, repita em voz alta e depois escreva uma frase ligada ao seu TFE.</p>
+        </article>
+      `;
+    }
+
+    function errorTipText(lesson, questionText = "") {
+      const levelTips = {
+        A1: "Conseil: reviens à la structure de base sujet + verbe + complément. À ce niveau, la phrase courte est ton alliée.",
+        A2: "Conseil: repère d'abord le temps ou la fonction: passé, futur, conseil, obligation ou comparaison.",
+        B1: "Conseil: vérifie le connecteur et le verbe principal. Une phrase académique claire a une relation logique visible.",
+        B2: "Conseil: cherche la collocation complète, pas seulement le mot isolé. En anglais académique, les mots travaillent en groupes.",
+        C1: "Conseil: nuance ton affirmation. Utilise may, might, appears to ou suggests quand l'idée n'est pas une certitude.",
+        C2: "Conseil: vise précision et concision. Remplace les traductions littérales par des concepts anglais stables."
+      };
+      const lower = questionText.toLowerCase();
+      if (lower.includes("português") || lower.includes("traduction")) {
+        return "Conseil portugais → anglais: ne traduis pas mot à mot. Cherche le groupe exact dans le glossaire, écoute-le sur YouGlish, puis réécris-le dans une phrase.";
+      }
+      if (lower.includes("dictée") || lower.includes("orthographe")) {
+        return "Conseil orthographe: prononce lentement, découpe l'expression en blocs, puis vérifie les terminaisons comme -s, -ed, -ing et les prépositions.";
+      }
+      return levelTips[lesson.level] || "Conseil: relis la règle, trouve le mot-clé de la question, puis réessaie avec une phrase plus courte.";
+    }
+
+    function renderYouglishBox(lesson) {
+      return `
+        <article class="youglish-box">
+          <h4>YouGlish: écoute authentique et prononciation</h4>
+          <p class="oral-task">${lesson.oralTask}</p>
+          <div class="youglish-search">
+            <input id="youglishInput" autocomplete="off" value="${lesson.youglish[0]}" aria-label="Recherche YouGlish">
+            <button class="primary" id="youglishBtn">Ouvrir YouGlish</button>
+          </div>
+          <div class="term-row">
+            ${lesson.youglish.map((term) => `<a class="term-link" href="${youglishUrl(term)}" target="_blank" rel="noopener">${term}</a>`).join("")}
+          </div>
+          <small>Source complémentaire: <a href="https://youglish.com/" target="_blank" rel="noopener">YouGlish English</a>, pour écouter des mots et expressions dans des clips réels avec filtres de langue et de région.</small>
+        </article>
+      `;
+    }
+
+    function levelFocus(level) {
+      return {
+        A1: "bases professionnelles",
+        A2: "situations et projet",
+        B1: "méthode TFE",
+        B2: "rédaction académique",
+        C1: "analyse critique",
+        C2: "maîtrise académique"
+      }[level] || "parcours";
+    }
+
+    function toast(message) {
+      const box = $("#toast");
+      box.textContent = message;
+      box.classList.add("show");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => box.classList.remove("show"), 2200);
+    }
+
+    function renderNav() {
+      const levels = [...new Set(lessons.map((lesson) => lesson.level))];
+      nav.innerHTML = levels.map((level) => {
+        const buttons = lessons.filter((lesson) => lesson.level === level).map((lesson) => {
+          const done = state.done[lesson.id];
+          const score = state.scores[lesson.id];
+          return `<button class="lesson-button" data-id="${lesson.id}" aria-current="${lesson.id === state.current}">
+            <span class="status-dot ${done ? "done" : ""}">${done ? "✓" : ""}</span>
+            <span><span class="lesson-name">${lesson.title}</span><br><span class="lesson-mini">${score ? `Score ${score}%` : lesson.goal}</span></span>
+            <span class="pill">${lesson.level}</span>
+          </button>`;
+        }).join("");
+        return `<div class="level-title">${level} · ${levelFocus(level)}</div><div class="lesson-list">${buttons}</div>`;
+      }).join("");
+
+      nav.querySelectorAll(".lesson-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          playTone("tap");
+          state.current = button.dataset.id;
+          save();
+          renderAll();
+          document.body.classList.remove("drawer-open");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function updateProgress() {
+      const count = Object.keys(state.done).filter((id) => state.done[id]).length;
+      const percent = Math.round((count / lessons.length) * 100);
+      $("#progressText").textContent = `${percent}%`;
+      $("#progressBar").style.width = `${percent}%`;
+    }
+
+    function renderLesson() {
+      const lesson = currentLesson();
+      $("#mobileTitle").textContent = `${lesson.level} · ${lesson.title}`;
+      panels.lesson.innerHTML = `
+        <div class="lesson-head">
+          <div>
+            <span class="pill">${lesson.level}</span>
+            <h3>${lesson.title}</h3>
+            <p>${lesson.goal}</p>
+          </div>
+          <button class="primary" id="completeBtn">${state.done[lesson.id] ? "✓ Terminé" : "Marquer terminé"}</button>
+        </div>
+        ${renderYouglishBox(lesson)}
+        ${renderPortugueseBridge(lesson)}
+        <div class="grid">
+          <article class="card">
+            <h4>Règles essentielles</h4>
+            <ul class="rule-list">${lesson.rules.map((rule) => `<li>${rule}</li>`).join("")}</ul>
+          </article>
+          <article class="card">
+            <h4>Formules à retenir</h4>
+            <p>${lesson.formulas.map((item) => `<span class="formula">${item}</span>`).join(" ")}</p>
+            <h4>Astuce mémoire</h4>
+            <p>${lesson.memory}</p>
+          </article>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h4>Exemples</h4>
+            ${lesson.examples.map(([en, fr]) => `<div class="example"><strong>${en}</strong><br>${fr}</div>`).join("")}
+          </article>
+          <article class="card">
+            <h4>Fautes fréquentes</h4>
+            ${lesson.mistakes.map(([bad, good, why]) => `<div class="example mistake"><strong>✗ ${bad}</strong><br>✓ ${good}<br><small>${why}</small></div>`).join("")}
+          </article>
+        </div>
+      `;
+      $("#completeBtn").addEventListener("click", () => {
+        state.done[lesson.id] = !state.done[lesson.id];
+        save();
+        playTone(state.done[lesson.id] ? "complete" : "tap");
+        if (state.done[lesson.id]) celebrate();
+        renderAll();
+        toast(state.done[lesson.id] ? "Leçon marquée comme terminée." : "Leçon remise en cours.");
+      });
+      $("#youglishBtn").addEventListener("click", () => {
+        const term = $("#youglishInput").value.trim() || lesson.youglish[0];
+        playTone("tap");
+        window.open(youglishUrl(term), "_blank", "noopener");
+      });
+    }
+
+    function renderFlash() {
+      const lesson = currentLesson();
+      panels.flash.innerHTML = `
+        <div class="lesson-head">
+          <div><h3>Cartes mémoire</h3><p>Retourne les cartes, puis marque celles que tu veux revoir plus tard.</p></div>
+          <button class="ghost" id="markBtn">${state.marked[lesson.id] ? "★ Marqué" : "☆ À revoir"}</button>
+        </div>
+        <div class="flash-grid">
+          ${lesson.flash.map(([front, back], index) => `<button class="flashcard" data-card="${index}">
+            <span class="front">${front}</span>
+            <span class="back">${back}</span>
+          </button>`).join("")}
+        </div>
+      `;
+      panels.flash.querySelectorAll(".flashcard").forEach((card) => {
+        card.addEventListener("click", () => {
+          card.classList.toggle("revealed");
+          playTone("flip");
+        });
+      });
+      $("#markBtn").addEventListener("click", () => {
+        state.marked[lesson.id] = !state.marked[lesson.id];
+        save();
+        playTone("tap");
+        renderFlash();
+        toast(state.marked[lesson.id] ? "Ajouté à la révision." : "Retiré de la révision.");
+      });
+    }
+
+    function renderPractice() {
+      const lesson = currentLesson();
+      const ptTerms = lesson.youglish.slice(0, 3);
+      panels.practice.innerHTML = `
+        <div class="lesson-head">
+          <div><h3>Exercices corrigés</h3><p>Réponds sans regarder la leçon. Le score est enregistré automatiquement. Ajoute ensuite la traduction active portugais → anglais.</p></div>
+          <span class="pill" id="scorePill">Score: ${state.scores[lesson.id] || 0}%</span>
+        </div>
+        <div class="exercise">
+          ${lesson.quiz.map((item, index) => `<div class="question" data-q="${index}" data-answer="${item.a}">
+            <p>${index + 1}. ${item.q}</p>
+            <div class="choices">
+              ${item.choices.map((choice, choiceIndex) => `<button class="choice" data-choice="${choiceIndex}">${choice}</button>`).join("")}
+            </div>
+            <div class="feedback">${item.why}</div>
+            <div class="error-tip">${errorTipText(lesson, item.q)}</div>
+          </div>`).join("")}
+          <div class="question">
+            <p>Mini dictée orthographe: écris la réponse correcte.</p>
+            <div class="write-row">
+              <input id="dictationInput" autocomplete="off" placeholder="${lesson.flash[0][0]}">
+              <button class="primary" id="dictationBtn">Vérifier</button>
+            </div>
+            <div class="feedback" id="dictationFeedback">Réponse attendue: ${lesson.flash[0][1]}</div>
+            <div class="error-tip" id="dictationTip">${errorTipText(lesson, "dictée orthographe")}</div>
+          </div>
+          <div class="question">
+            <p>Traduction active português → English: écris les expressions en anglais.</p>
+            ${ptTerms.map((term, index) => `
+              <div class="write-row" style="margin-top:8px">
+                <input class="pt-input" data-expected="${term.toLowerCase()}" autocomplete="off" placeholder="${ptTerm(term)}">
+                <button class="ghost pt-check" data-index="${index}">Vérifier</button>
+              </div>
+            `).join("")}
+            <div class="feedback" id="ptFeedback">Utilise les expressions exactes du glossaire actif.</div>
+            <div class="error-tip" id="ptTip">${errorTipText(lesson, "traduction português")}</div>
+          </div>
+        </div>
+      `;
+      const answered = new Set();
+      panels.practice.querySelectorAll(".choice").forEach((choice) => {
+        choice.addEventListener("click", () => {
+          const question = choice.closest(".question");
+          if (answered.has(question.dataset.q)) return;
+          answered.add(question.dataset.q);
+          const correct = Number(question.dataset.answer);
+          const selected = Number(choice.dataset.choice);
+          const isCorrect = selected === correct;
+          question.querySelectorAll(".choice").forEach((button) => {
+            const value = Number(button.dataset.choice);
+            if (value === correct) button.classList.add("correct");
+            if (value === selected && value !== correct) button.classList.add("wrong");
+          });
+          if (isCorrect) {
+            question.classList.add("correct-pop");
+            playTone("success");
+          } else {
+            playTone("wrong");
+            question.querySelector(".error-tip").classList.add("visible");
+          }
+          question.querySelector(".feedback").classList.add("visible");
+          updateScore(answered, lesson);
+        });
+      });
+      $("#dictationBtn").addEventListener("click", () => {
+        const expected = lesson.flash[0][1].toLowerCase().replace(/\s+/g, " ").trim();
+        const value = $("#dictationInput").value.toLowerCase().replace(/\s+/g, " ").trim();
+        const feedback = $("#dictationFeedback");
+        feedback.classList.add("visible");
+        feedback.style.color = value === expected ? "var(--green)" : "var(--red)";
+        if (value === expected) {
+          playTone("success");
+          $("#dictationTip").classList.remove("visible");
+          toast("Exact. Belle précision.");
+        } else {
+          playTone("wrong");
+          $("#dictationTip").classList.add("visible");
+        }
+      });
+      panels.practice.querySelectorAll(".pt-check").forEach((button) => {
+        button.addEventListener("click", () => {
+          const row = button.closest(".write-row");
+          const input = row.querySelector(".pt-input");
+          const expected = input.dataset.expected.replace(/\s+/g, " ").trim();
+          const value = input.value.toLowerCase().replace(/\s+/g, " ").trim();
+          const ok = value === expected;
+          input.style.borderColor = ok ? "var(--green)" : "var(--red)";
+          $("#ptFeedback").classList.add("visible");
+          $("#ptFeedback").textContent = ok ? "Correct. Réutilise maintenant cette expression dans une phrase de TFE." : `Réponse attendue: ${expected}`;
+          $("#ptFeedback").style.color = ok ? "var(--green)" : "var(--red)";
+          $("#ptTip").classList.toggle("visible", !ok);
+          playTone(ok ? "success" : "wrong");
+        });
+      });
+    }
+
+    function updateScore(answered, lesson) {
+      let correct = 0;
+      panels.practice.querySelectorAll(".question[data-answer]").forEach((question) => {
+        if (!answered.has(question.dataset.q)) return;
+        const selected = question.querySelector(".choice.wrong") ? -1 : Number(question.dataset.answer);
+        if (selected === Number(question.dataset.answer)) correct += 1;
+      });
+      const score = Math.round((correct / lesson.quiz.length) * 100);
+      state.scores[lesson.id] = score;
+      if (score >= 67) state.done[lesson.id] = true;
+      if (score === 100) celebrate();
+      save();
+      $("#scorePill").textContent = `Score: ${score}%`;
+      renderNav();
+    }
+
+    function renderWriting() {
+      const lesson = currentLesson();
+      panels.writing.innerHTML = `
+        <div class="lesson-head">
+          <div><h3>Production écrite</h3><p>${lesson.write}</p></div>
+          <button class="ghost" id="copyPromptBtn">Copier sujet</button>
+        </div>
+        <article class="card writing">
+          <textarea id="writingBox" placeholder="Écris ici. Relis avec la checklist sous le texte."></textarea>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"> J'ai vérifié le sujet + verbe.</label>
+            <label class="check"><input type="checkbox"> J'ai vérifié les s, -ed ou -ing.</label>
+            <label class="check"><input type="checkbox"> J'ai utilisé au moins 2 exemples.</label>
+            <label class="check"><input type="checkbox"> J'ai relu les articles a/an/the.</label>
+          </div>
+        </article>
+      `;
+      const draftKey = `draft-${lesson.id}`;
+      const box = $("#writingBox");
+      box.value = storageGet(draftKey) || "";
+      box.addEventListener("input", () => storageSet(draftKey, box.value));
+      $("#copyPromptBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(lesson.write);
+          toast("Sujet copié.");
+        } catch {
+          toast("Sujet: " + lesson.write);
+        }
+      });
+    }
+
+    function renderDashboard() {
+      const done = Object.values(state.done).filter(Boolean).length;
+      const scores = Object.values(state.scores);
+      const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+      const marked = Object.keys(state.marked).filter((id) => state.marked[id]).length;
+      panels.dashboard.innerHTML = `
+        <div class="lesson-head">
+          <div><h3>Tableau de progression</h3><p>Avance de A1 à C2. Une bonne routine: 1 unité, 5 minutes YouGlish, 3 cartes, traduction portugais → anglais, puis une courte production liée à ton TFE.</p></div>
+        </div>
+        <div class="memory-box">
+          <div class="stat"><b>${done}/${lessons.length}</b><span>leçons terminées</span></div>
+          <div class="stat"><b>${avg}%</b><span>score moyen</span></div>
+          <div class="stat"><b>${marked}</b><span>leçons à revoir</span></div>
+          <div class="stat"><b>${currentLesson().level}</b><span>niveau actuel</span></div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h4>Plan de mémorisation</h4>
+            <ul class="rule-list">
+              <li>Jour 1: lis la leçon et fais les exercices.</li>
+              <li>Jour 2: écoute 5 exemples YouGlish et répète les expressions clés.</li>
+              <li>Jour 4: pars d'un paragraphe en portugais et traduis-le en anglais simple.</li>
+              <li>Jour 7: améliore ton texte avec un registre académique et les pièges lusophones corrigés.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Objectif C2</h4>
+            <p>Tu dois pouvoir passer d'idées formulées en portugais à une rédaction anglaise académique pour TFE/mémoire: problématique, méthodologie, analyse critique, discussion et conclusion, avec un vocabulaire précis du service social en Belgique francophone.</p>
+          </article>
+        </div>
+      `;
+    }
+
+    function renderVerbs() {
+      panels.verbs.innerHTML = `
+        <div class="lesson-head">
+          <div>
+            <h3>Verbes essentiels</h3>
+            <p>Les verbes les plus utiles pour parler d'accompagnement social, de méthodologie, d'analyse et de rédaction de TFE en Belgique francophone.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h4>Mode d'emploi</h4>
+            <ul class="rule-list">
+              <li>Apprends le verbe avec son complément: <span class="formula">refer someone to a service</span>, <span class="formula">conduct interviews</span>, <span class="formula">analyse data</span>.</li>
+              <li>Évite la traduction mot à mot depuis le portugais: <span class="formula">make research</span> devient <span class="formula">conduct research</span>.</li>
+              <li>Clique sur un verbe pour l'écouter sur YouGlish, puis réutilise-le dans une phrase de TFE.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Mini routine</h4>
+            <p>Chaque semaine: choisis 8 verbes, écris une phrase simple, puis une phrase académique. Ensuite lis-les à voix haute et vérifie la prononciation.</p>
+          </article>
+        </div>
+        ${verbGroups.map((group) => `
+          <article class="card">
+            <h4>${group.title}</h4>
+            <div class="resource-list">
+              ${group.verbs.map(([verb, pt, example]) => `
+                <a class="resource-card" href="${youglishUrl(verb)}" target="_blank" rel="noopener">
+                  <b>${verb}</b>
+                  <span>Português: ${pt}</span>
+                  <small>${example}</small>
+                </a>
+              `).join("")}
+            </div>
+          </article>
+        `).join("")}
+      `;
+    }
+
+    function renderResources() {
+      panels.resources.innerHTML = `
+        <div class="lesson-head">
+          <div>
+            <h3>Ressources complémentaires</h3>
+            <p>Sélection adaptée à partir d'Astuces Langues: outils gratuits, vidéos authentiques, dictionnaires, répétition, quiz et pratique orale pour enrichir ton parcours portugais → anglais → TFE belge.</p>
+          </div>
+          <a class="ghost" href="https://astuceslangues.tumblr.com/" target="_blank" rel="noopener">Astuces Langues</a>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h4>Routine hebdomadaire</h4>
+            <ul class="rule-list">
+              <li>Vocabulaire: crée 10 cartes portugais → anglais avec les termes de ton unité.</li>
+              <li>Écoute: cherche 3 expressions sur YouGlish et imite la prononciation.</li>
+              <li>Compréhension: regarde une vidéo courte en anglais et note les connecteurs utiles.</li>
+              <li>Production: écris 120 à 250 mots liés à ton TFE, puis révise les prépositions et collocations.</li>
+              <li>Oral: lis ton paragraphe à voix haute, enregistre-toi et recommence une fois.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>À intégrer dans ton TFE</h4>
+            <ul class="rule-list">
+              <li>Un glossaire bilingue portugais → anglais des concepts de service social.</li>
+              <li>Une liste de collocations: conduct research, access to services, implications for practice.</li>
+              <li>Un carnet de phrases entendues en contexte authentique.</li>
+              <li>Des mini-quiz pour vérifier grammaire, vocabulaire, expressions et prononciation.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="resource-list">
+          ${externalResources.map((resource) => `
+            <a class="resource-card" href="${resource.url}" target="_blank" rel="noopener">
+              <b>${resource.name}</b>
+              <span>${resource.use}</span>
+              <small>${resource.routine}</small>
+            </a>
+          `).join("")}
+        </div>
+        <article class="card">
+          <h4>Source consultée</h4>
+          <p>Astuces Langues présente des applications et sites pour apprendre gratuitement, dont Memrise pour la mémorisation et la répétition espacée, WordReference pour les traductions et forums, YouGlish pour écouter des mots en contexte réel, Speechling pour la pratique orale, ainsi que plusieurs chaînes YouTube d'anglais et formats de quiz.</p>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      renderNav();
+      renderLesson();
+      renderFlash();
+      renderPractice();
+      renderWriting();
+      renderDashboard();
+      renderVerbs();
+      renderResources();
+      updateProgress();
+    }
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        playTone("tap");
+        document.querySelectorAll(".tab").forEach((item) => item.classList.remove("active"));
+        Object.values(panels).forEach((panel) => panel.classList.remove("active"));
+        tab.classList.add("active");
+        panels[tab.dataset.panel].classList.add("active");
+      });
+    });
+
+    $("#menuBtn").addEventListener("click", () => document.body.classList.add("drawer-open"));
+    $("#drawerBackdrop").addEventListener("click", () => document.body.classList.remove("drawer-open"));
+    $("#soundBtn").addEventListener("click", () => {
+      state.sound = !state.sound;
+      save();
+      updateSoundButton();
+      if (state.sound) playTone("success");
+      toast(state.sound ? "Sons activés." : "Sons coupés.");
+    });
+    $("#reviewBtn").addEventListener("click", () => {
+      playTone("tap");
+      const ids = Object.keys(state.marked).filter((id) => state.marked[id]);
+      const nextLesson = lessons.find((lesson) => !state.done[lesson.id]);
+      state.current = ids[0] || (nextLesson && nextLesson.id) || lessons[0].id;
+      save();
+      renderAll();
+      toast(ids.length ? "Révision ouverte." : "Aucune carte marquée: prochaine leçon ouverte.");
+    });
+    $("#resetBtn").addEventListener("click", () => {
+      if (!confirm("Remettre la progression à zéro ?")) return;
+      storageRemove("englishCourseState");
+      Object.keys(state).forEach((key) => delete state[key]);
+      state.done = {};
+      state.scores = {};
+      state.marked = {};
+      state.sound = true;
+      state.current = lessons[0].id;
+      renderAll();
+      toast("Progression remise à zéro.");
+    });
+
+    updateSoundButton();
+    renderAll();
+  </script>
+</body>
+</html>
